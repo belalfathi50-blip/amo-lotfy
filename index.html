@@ -2,13 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>عمو لطفي | كبدة • سجق • حواوشي • كريب - 15 مايو</title>
 <meta name="description" content="مطعم عمو لطفي في 15 مايو - كبدة، سجق، حواوشي، كريب، مكرونة وأرز. شوف المنيو واطلب دلوقتي.">
 <meta property="og:title" content="عمو لطفي - المنيو الجديد">
 <meta property="og:description" content="كبدة • سجق • حواوشي • كريب • مكرونة • أرز — 15 مايو">
 <meta property="og:image" content="assets/logo.png">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0808">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عمو لطفي">
 <style>
 @font-face{font-family:Cairo;src:url(assets/Cairo.ttf);font-weight:200 1000;font-display:swap}
 @font-face{font-family:Lalezar;src:url(assets/Lalezar.ttf);font-display:swap}
@@ -121,13 +128,69 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
 footer .cr{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
 footer .cr img{height:46px}
 .fab{position:fixed;bottom:18px;left:18px;z-index:60;font-size:1.1rem;padding:.7em 1.5em .85em}
+
+/* cart */
+.add{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--red);color:#fff;font:900 1.25rem/1 Cairo;cursor:pointer;display:inline-grid;place-items:center;margin-inline-end:8px;vertical-align:middle;box-shadow:0 3px 0 var(--red2);padding-bottom:3px}
+.add:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+tr.it,tr.sub{cursor:pointer}
+tr.it:hover td{background:rgba(227,27,27,.06)}
+.nc .ordr{margin-top:12px;font-size:.95rem}
+.cartbar{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:auto;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--red);border-radius:18px;padding:12px 18px;font-weight:900;box-shadow:0 6px 0 var(--red2),0 10px 30px rgba(0,0,0,.6);cursor:pointer;font-size:1.05rem}
+.cartbar.on{display:flex}
+.cartbar .cnt{background:#fff;color:var(--red);border-radius:20px;min-width:30px;display:inline-block;text-align:center;padding:0 8px 2px}
+.cartbar.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.06)}}
+body.hascart .fab{display:none}
+.ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#140e0e;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sheet h4{font-size:1.35rem;font-weight:1000;line-height:1.3}
+.sheet .x{width:36px;height:36px;border-radius:50%;border:0;background:#2a1c1c;color:#fff;font-size:1.2rem;cursor:pointer;flex:none}
+.sheet .sb{color:#ff9a2e;font-weight:700;font-size:.9rem;margin:-2px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0 14px}
+.opt{border:2px solid var(--line);background:#1d1414;border-radius:14px;padding:10px;color:#fff;font:800 1rem Cairo;cursor:pointer;text-align:center}
+.opt b{display:block;color:var(--gold2);font-size:1.15rem}
+.opt.on{border-color:var(--red);background:#3a1212}
+.qty{direction:ltr;display:inline-flex;align-items:center;gap:6px;background:#221616;border-radius:30px;padding:3px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#3a2525;color:#fff;font:900 1.2rem Cairo;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:1000;font-size:1.1rem}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.big{width:100%;justify-content:center;font-size:1.1rem;padding:.75em 1em .85em;margin-top:14px}
+.ci{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.ci .nm{font-weight:900}
+.ci .op{color:#cbbfae;font-size:.85rem;font-weight:700}
+.ci .pr{color:var(--gold2);font-weight:1000;text-align:left}
+.tot{display:flex;justify-content:space-between;font-size:1.25rem;font-weight:1000;margin:12px 0 4px}
+.tot b{color:var(--gold2)}
+.small{color:#a99;font-size:.82rem;font-weight:700}
+.fm{display:grid;gap:10px;margin-top:14px}
+.fm label{font-weight:800;font-size:.9rem}
+.fm input,.fm textarea{width:100%;font:700 1rem Cairo;background:#1d1414;border:2px solid var(--line);color:#fff;border-radius:12px;padding:.55em .9em;outline:none;margin-top:4px}
+.fm input:focus,.fm textarea:focus{border-color:var(--gold)}
+.fm .bad{border-color:var(--red)!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:2px solid var(--line);background:#1d1414;color:#fff;font:900 1rem Cairo;border-radius:12px;padding:.5em;cursor:pointer}
+.seg button.on{border-color:var(--red);background:#3a1212}
+.toast{position:fixed;z-index:100;left:50%;top:84px;transform:translateX(-50%);background:#1f7a3a;color:#fff;font-weight:900;padding:8px 18px 10px;border-radius:30px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;white-space:nowrap}
+.toast.on{display:block}
+.emptyc{text-align:center;padding:24px 0;color:#cbbfae;font-weight:800}
+.inst{display:none!important}
+.inst.on{display:inline-flex!important}
+.steps{display:grid;gap:12px;margin:10px 0;font-weight:800;font-size:1.05rem}
+.steps div{display:flex;gap:10px;align-items:center;background:#1d1414;border-radius:14px;padding:12px}
+.steps i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+@media(max-width:520px){#instBtn{display:none!important}}
+.instrow{display:none;margin-top:12px}
+.instrow.on{display:flex}
 </style>
 </head>
 <body>
 <header><div class="wrap">
  <a class="brand" href="#"><img src="assets/logo.png" alt="لوجو عمو لطفي"><b class="gold">عمو لطفي</b></a>
  <nav><a href="#new">الجديد</a><a href="#menu">المنيو</a><a href="#gallery">من مطبخنا</a><a href="#order">اطلب</a></nav>
- <div class="hdr-r"><a class="fbi" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg></a><a class="btn red" href="tel:01123384636">📞 اطلب دلوقتي</a></div>
+ <div class="hdr-r"><button class="btn ghost inst" id="instBtn" style="font-size:.85rem;padding:.4em .9em .55em">📲 حمّل التطبيق</button><a class="fbi" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg></a><a class="btn red" href="tel:01123384636">📞 اطلب دلوقتي</a></div>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -135,7 +198,8 @@ footer .cr img{height:46px}
   <h1 class="gold">عمو لطفي</h1>
   <div class="tag">كبدة • سجق • حواوشي • كريب • مكرونة • أرز<br><span>أكل شعبي بطعم زمان… وأصناف جديدة كل يوم</span></div>
   <div class="addr">📍 15 مايو - مجاورة 3 - أمام مستشفى 15 مايو</div>
-  <div class="ctas"><a class="btn red" href="#menu">🍽️ شوف المنيو</a><a class="btn wa" href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg> اطلب واتساب</a><a class="btn ghost" href="#order">📞 أرقام الطلب</a><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> صفحتنا على فيسبوك</a></div>
+  <div class="ctas"><a class="btn red" href="#menu">🛒 اطلب من المنيو</a><a class="btn wa" href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg> اطلب واتساب</a><a class="btn ghost" href="#order">📞 أرقام الطلب</a><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> صفحتنا على فيسبوك</a></div>
+  <div class="instrow" id="instRow"><button class="btn ghost" id="instBtn2">📲 حمّل تطبيق عمو لطفي على موبايلك</button></div>
  </div>
  <div class="pic"><img class="biglogo" src="assets/logo.png" alt="لوجو عمو لطفي"></div>
 </div></div>
@@ -147,7 +211,7 @@ footer .cr img{height:46px}
 </div></section>
 
 <section id="menu"><div class="wrap">
- <div class="sh"><span class="brush">المنيو</span><p>كل الأسعار بالجنيه المصري</p></div>
+ <div class="sh"><span class="brush">المنيو</span><p>دوس على أي صنف أو ➕ عشان تضيفه للسلة • الأسعار بالجنيه</p></div>
  <div class="tools"><input class="search" id="q" type="search" placeholder="🔍 دوّر على صنف… (مثلاً: كبدة، زنجر)"><div class="chips" id="chips"></div></div>
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty">مفيش صنف بالاسم ده 🤔</div>
@@ -186,6 +250,19 @@ footer .cr img{height:46px}
 
 <a class="btn wa fab" href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg> اطلب واتساب</a>
 
+
+<div class="cartbar" id="cartbar"><span>🛒 <span class="cnt" id="cbN">0</span> السلة</span><span id="cbT">0 ج</span><span>اطلب ←</span></div>
+<div class="ov" id="pickOv"><div class="sheet" id="pick"></div></div>
+<div class="ov" id="cartOv"><div class="sheet" id="cart"></div></div>
+<div class="ov" id="iosOv"><div class="sheet">
+ <div class="hd"><h4>📲 حمّل تطبيق عمو لطفي</h4><button class="x" data-close>✕</button></div>
+ <div class="steps">
+  <div><i>1</i><span>دوس على زرار المشاركة <b style="color:var(--gold2)">Share ⬆️</b> في Safari</span></div>
+  <div><i>2</i><span>انزل واختار <b style="color:var(--gold2)">Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية)</span></div>
+  <div><i>3</i><span>دوس <b style="color:var(--gold2)">Add</b> وهتلاقي لوجو عمو لطفي على شاشتك</span></div>
+ </div>
+</div></div>
+<div class="toast" id="toast"></div>
 <script src="assets/menu-data.js"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -197,15 +274,15 @@ function cat(k){
  if(s.note)h+=`<div class="note">${s.note}</div>`;
  h+='<table>';
  if(s.cols.length)h+=`<tr><th></th>${s.cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;
- for(const [name,p,sub,tag,single] of s.rows){
+ s.rows.forEach(([name,p,sub,tag,single],i)=>{
   let c;
   if(p===D)c=`<td class="day" colspan="${n}">بسعر اليوم</td>`;
   else if(single&&n>1)c=`<td class="p" colspan="${n}">${p[0]}</td>`;
   else c=p.map(v=>v===X?'<td class="p x">—</td>':`<td class="p">${v}</td>`).join('');
   const key=(name+' '+(sub||'')).toLowerCase();
-  h+=`<tr class="it${sub?' has-sub':''}" data-s="${key}"><td class="n">${name}${tag?BADGE[tag]:''}</td>${c}</tr>`;
-  if(sub)h+=`<tr class="sub" data-s="${key}"><td colspan="${n+1}">( ${sub} )</td></tr>`;
- }
+  h+=`<tr class="it${sub?' has-sub':''}" data-s="${key}" data-k="${k}" data-i="${i}"><td class="n"><button class="add" aria-label="أضف ${name}">+</button>${name}${tag?BADGE[tag]:''}</td>${c}</tr>`;
+  if(sub)h+=`<tr class="sub" data-s="${key}" data-k="${k}" data-i="${i}"><td colspan="${n+1}">( ${sub} )</td></tr>`;
+ });
  return h+'</table></div>';
 }
 document.getElementById('grid').innerHTML=ORDER.map(([k])=>cat(k)).join('');
@@ -221,8 +298,118 @@ function filter(q){q=q.trim().toLowerCase();let any=false;
  document.getElementById('empty').style.display=any?'none':'block'}
 document.getElementById('q').oninput=e=>{chips.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===0));filter(e.target.value)};
 // new items
-const NEW=[['حواوشي سوبر لطفي','لحمة + سجق + زنجر + بسطرمة + ميكس جبن',150],['وجبة الأكيل','3 قطع زنجر + قطعة بانية + 3 قطع شيش',160],['كايزاريتو','3 قطع زنجر + بطاطس + صوصات',90],['كريب برجر فراخ','كريب محشي برجر فراخ',115]];
-document.getElementById('news').innerHTML=NEW.map(([t,d,p])=>`<div class="nc"><span class="t">جديد</span><h3>${t}</h3><p>${d}</p><div class="pr">${p} <small>ج</small></div></div>`).join('');
+const NEW=[['حواوشي سوبر لطفي','لحمة + سجق + زنجر + بسطرمة + ميكس جبن',150,'hawa','حواوشي سوبر لطفي'],['وجبة الأكيل','3 قطع زنجر + قطعة بانية + 3 قطع شيش',160,'meals','وجبة الأكيل'],['كايزاريتو','3 قطع زنجر + بطاطس + صوصات',90,'amix','كايزاريتو'],['كريب برجر فراخ','كريب محشي برجر فراخ',115,'crepe','برجر فراخ']];
+document.getElementById('news').innerHTML=NEW.map(([t,d,p,k,rn])=>`<div class="nc"><span class="t">جديد</span><h3>${t}</h3><p>${d}</p><div class="pr">${p} <small>ج</small></div><button class="btn red ordr" data-k="${k}" data-i="${S[k].rows.findIndex(r=>r[0]===rn)}">🛒 أضف للسلة</button></div>`).join('');
+// ===== cart =====
+const WA_NUM='201123384636';
+const $=id=>document.getElementById(id);
+let cart=[];try{cart=JSON.parse(localStorage.getItem('al_cart')||'[]')}catch(e){}
+let info={};try{info=JSON.parse(localStorage.getItem('al_info')||'{}')}catch(e){}
+const save=()=>localStorage.setItem('al_cart',JSON.stringify(cart));
+const num=v=>(v===X||v==null||v==='')?null:Number(v);
+function opts(k,i){
+ const s=S[k],[name,p,sub,tag,single]=s.rows[i];
+ if(p===D)return [{l:'',price:null}];
+ if(single||!s.cols.length)return [{l:'',price:num(p[0])}];
+ const o=[];p.forEach((v,j)=>{const n=num(v);if(n!=null&&s.cols[j])o.push({l:s.cols[j],price:n})});return o;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+function addItem(k,i,o,q){
+ const name=S[k].rows[i][0],cat=S[k].t,id=`${k}|${i}|${o.l}`;
+ const ex=cart.find(c=>c.id===id);
+ if(ex)ex.qty+=q;else cart.push({id,name,cat,opt:o.l,price:o.price,qty:q});
+ save();renderBar(true);toast(`✅ ${name}${o.l?' ('+o.l+')':''} اتضاف للسلة`);
+}
+function openOv(ov){$(ov).classList.add('on');document.body.style.overflow='hidden'}
+function closeOv(ov){$(ov).classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeOv(o.id)}));
+function pick(k,i){
+ const o=opts(k,i),[name,p,sub]=S[k].rows[i];
+ if(o.length===1&&o[0].price!=null){addItem(k,i,o[0],1);return}
+ let sel=o.length===1?0:-1,q=1;
+ const r=()=>{
+  const pr=sel>=0&&o[sel].price!=null?o[sel].price*q:null;
+  $('pick').innerHTML=`<div class="hd"><h4>${name}</h4><button class="x" data-close>✕</button></div>
+  <div class="small" style="margin-bottom:6px">${S[k].t}</div>${sub?`<div class="sb">( ${sub} )</div>`:''}
+  ${o.length>1?`<b>اختار النوع / الحجم:</b><div class="opts">${o.map((x,j)=>`<button class="opt${j===sel?' on':''}" data-j="${j}">${x.l}<b>${x.price} ج</b></button>`).join('')}</div>`:`<p style="color:var(--gold2);font-weight:800;margin:6px 0 14px">السعر بسعر اليوم — المطعم هيأكد السعر معاك</p>`}
+  <div class="row2"><b>الكمية</b><div class="qty"><button data-q="-1">−</button><span>${q}</span><button data-q="1">+</button></div></div>
+  <button class="btn red big" id="pAdd" ${sel<0?'style="opacity:.5"':''}>🛒 أضف للسلة${pr!=null?' — '+pr+' ج':''}</button>`;
+ };
+ r();openOv('pickOv');
+ $('pick').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.j!=null){sel=+b.dataset.j;r()}
+  else if(b.dataset.q){q=Math.max(1,q+ +b.dataset.q);r()}
+  else if(b.id==='pAdd'){if(sel<0){toast('⚠️ اختار الحجم الأول');return}addItem(k,i,o[sel],q);closeOv('pickOv')}
+ };
+}
+document.getElementById('grid').addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]');if(tr)pick(tr.dataset.k,+tr.dataset.i)});
+document.getElementById('news').addEventListener('click',e=>{const b=e.target.closest('.ordr');if(b)pick(b.dataset.k,+b.dataset.i)});
+function totals(){let t=0,n=0,day=false;cart.forEach(c=>{n+=c.qty;if(c.price==null)day=true;else t+=c.price*c.qty});return{t,n,day}}
+function renderBar(b){
+ const {t,n}=totals(),bar=$('cartbar');
+ bar.classList.toggle('on',n>0);document.body.classList.toggle('hascart',n>0);
+ $('cbN').textContent=n;$('cbT').textContent=t+' ج';
+ if(b){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')}
+}
+let mode=info.mode||'delivery';
+function renderCart(){
+ const {t,day}=totals();
+ if(!cart.length){$('cart').innerHTML=`<div class="hd"><h4>🛒 السلة</h4><button class="x" data-close>✕</button></div><div class="emptyc">السلة فاضية… اختار من المنيو 😋</div><button class="btn red big" data-close>شوف المنيو</button>`;return}
+ $('cart').innerHTML=`<div class="hd"><h4>🛒 طلبك</h4><button class="x" data-close>✕</button></div>
+ ${cart.map((c,j)=>`<div class="ci"><div><div class="nm">${c.name}</div><div class="op">${c.cat}${c.opt?' • '+c.opt:''}</div></div>
+  <div class="pr">${c.price!=null?c.price*c.qty+' ج':'بسعر اليوم'}</div>
+  <div class="qty"><button data-c="${j}" data-d="-1">${c.qty>1?'−':'🗑'}</button><span>${c.qty}</span><button data-c="${j}" data-d="1">+</button></div></div>`).join('')}
+ <div class="tot"><span>الإجمالي</span><b>${t} ج${day?' + بسعر اليوم':''}</b></div>
+ <div class="small">${mode==='delivery'?'الإجمالي من غير مصاريف التوصيل':'استلام من المطعم'}</div>
+ <div class="fm">
+  <div class="seg"><button data-m="delivery" class="${mode==='delivery'?'on':''}">🛵 توصيل</button><button data-m="pickup" class="${mode==='pickup'?'on':''}">🏪 استلام من المطعم</button></div>
+  <label>الاسم<input id="fName" autocomplete="name" value="${info.name||''}"></label>
+  <label>رقم الموبايل<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="${info.phone||''}"></label>
+  ${mode==='delivery'?`<label>العنوان بالتفصيل<textarea id="fAddr" rows="2" placeholder="المجاورة - رقم العمارة - الدور - علامة مميزة">${info.addr||''}</textarea></label>`:''}
+  <label>ملاحظات (اختياري)<input id="fNote" placeholder="مثلاً: من غير طحينة / زيادة شطة"></label>
+ </div>
+ <button class="btn wa big" id="send">إرسال الطلب على واتساب ✅</button>
+ <div class="small" style="text-align:center;margin-top:8px">هيفتحلك واتساب برسالة الطلب جاهزة… دوس إرسال وبس</div>`;
+}
+function keepInfo(){const g=id=>$(id)?$(id).value.trim():undefined;['name','phone','addr'].forEach((f,x)=>{const v=g(['fName','fPhone','fAddr'][x]);if(v!==undefined)info[f]=v});info.mode=mode;localStorage.setItem('al_info',JSON.stringify(info))}
+$('cart').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c!=null){keepInfo();const c=cart[+b.dataset.c];c.qty+= +b.dataset.d;if(c.qty<1)cart.splice(+b.dataset.c,1);save();renderBar();renderCart()}
+ else if(b.dataset.m){keepInfo();mode=b.dataset.m;renderCart()}
+ else if(b.id==='send')sendOrder();
+});
+$('cartbar').onclick=()=>{renderCart();openOv('cartOv')};
+function sendOrder(){
+ keepInfo();let ok=true;
+ const need=['fName','fPhone'].concat(mode==='delivery'?['fAddr']:[]);
+ need.forEach(id=>{const el=$(id),bad=!el.value.trim()||(id==='fPhone'&&el.value.replace(/\D/g,'').length<10);el.classList.toggle('bad',bad);if(bad)ok=false});
+ if(!ok){toast('⚠️ كمّل البيانات المطلوبة');return}
+ const {t,day}=totals(),note=$('fNote').value.trim();
+ const L=['🛒 *طلب جديد من موقع عمو لطفي*','━━━━━━━━━━'];
+ cart.forEach(c=>L.push(`• ${c.qty} × ${c.name}${c.opt?' ('+c.opt+')':''}${c.cat&&!c.name.includes(c.cat)?' - '+c.cat:''} = ${c.price!=null?c.price*c.qty+' ج':'بسعر اليوم'}`));
+ L.push('━━━━━━━━━━',`💰 *الإجمالي: ${t} ج*${day?' + أصناف بسعر اليوم':''}${mode==='delivery'?' (من غير التوصيل)':''}`,'',
+  `👤 الاسم: ${info.name}`,`📞 الموبايل: ${info.phone}`,mode==='delivery'?`🛵 توصيل\n📍 العنوان: ${info.addr}`:'🏪 استلام من المطعم');
+ if(note)L.push(`📝 ملاحظات: ${note}`);
+ const url=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(L.join('\n'))}`;
+ cart=[];save();renderBar();closeOv('cartOv');toast('✅ كمّل الإرسال من واتساب');
+ setTimeout(()=>{location.href=url},300);
+}
+renderBar();
+// ===== install (PWA) =====
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;const ib=$('instBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)showInst()});
+if(isIOS&&!standalone)showInst();
+ib.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;hideInst()}else openOv('iosOv')};
+window.addEventListener('appinstalled',()=>hideInst());
+
+function showInst(){ib.classList.add('on');$('instRow').classList.add('on')}
+function hideInst(){ib.classList.remove('on');$('instRow').classList.remove('on')}
+$('instBtn2').onclick=()=>ib.onclick();
+
 </script>
 </body>
 </html>
