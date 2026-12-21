@@ -1,5 +1,5 @@
-const C='amo-lotfy-v6';
-const CORE=['./','index.html','assets/menu-data.js','assets/logo.png','assets/fonts/tajawal-500.woff2','assets/fonts/tajawal-800.woff2','assets/fonts/bebas.woff2','assets/img/hero-sm.webp','assets/icon-192.png'];
+const C='amo-lotfy-v7';
+const CORE=['./','index.html','assets/menu-data.js','assets/logo.png','assets/fonts/tajawal-500.woff2','assets/fonts/tajawal-800.woff2','assets/fonts/bebas.woff2','assets/img/logo-hero.webp','assets/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
