@@ -230,6 +230,14 @@ section{position:relative;padding:76px 0}
 .gal figure:nth-child(even){margin-top:34px}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .gal figure:hover img{transform:scale(1.06)}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:22px;border-radius:var(--r);overflow:hidden;background:var(--char);border:1px solid var(--line2);color:inherit;text-decoration:none}
+.promo img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.promo>div{padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.promo .kick{color:var(--gold2);font-weight:800;font-size:.9rem}
+.promo b{font-family:Lalezar,Tajawal;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;font-weight:400}
+.promo p{color:var(--mute);line-height:1.8;margin:0}.promo em{color:var(--gold2);font-style:normal;font-weight:900}
+.promo .btn{align-self:flex-start}
+@media(max-width:760px){.promo{grid-template-columns:1fr}}
 @media(max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(even){margin-top:24px}}
 /* contact */
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -528,6 +536,7 @@ footer .cr img{height:40px;border-radius:6px}
 <section id="offers" class="bandbg"><div class="wrap">
  <div class="sh rv"><div><span class="ttl">أطباق <em>مميزة</em></span><p>من أشهر أصناف عمو لطفي</p></div></div>
  <div class="pgrid" id="offGrid"></div>
+ <a class="promo rv" href="tel:01123384636"><img src="assets/img/promo-halawiyat.webp" alt="طاسة الحلويات من عمو لطفي - سعر الأطباق من أول 100 ج" loading="lazy"><div><span class="kick">جديد على الصاج</span><b>طاسة الحلويات</b><p>الطعم الأصلي… سعر الأطباق من أول <em>100 ج</em>. اتصل واحجز طبقك.</p><span class="btn btn-red">اتصل واطلب</span></div></a>
 </div></section>
 
 <section id="app"><div class="wrap">
@@ -550,10 +559,14 @@ footer .cr img{height:40px;border-radius:6px}
 <section id="gallery"><div class="wrap">
  <div class="sh rv"><div><span class="ttl">من <em>مطبخنا</em></span><p>صور حقيقية من مطبخ عمو لطفي</p></div></div>
  <div class="gal">
-  <figure class="rv"><img src="assets/img/g1.webp" alt="سندوتشات وحواوشي" loading="lazy"></figure>
-  <figure class="rv"><img src="assets/img/g2.webp" alt="كريب" loading="lazy"></figure>
-  <figure class="rv"><img src="assets/img/g3.webp" alt="حواوشي بالجبنة" loading="lazy"></figure>
-  <figure class="rv"><img src="assets/img/g4.webp" alt="كريب شيكولاتة" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-sand.webp" alt="صينية سندوتشات عمو لطفي" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-crepe.webp" alt="كريب فراخ على الصاج" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-amix2.webp" alt="ميكسات عمو لطفي" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-meals.webp" alt="وجبات الرز بالمقليات" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-fried.webp" alt="مقليات بالشبت" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-cmix.webp" alt="كريبات ميكس على الصاج" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-amix.webp" alt="سجق بالبيض" loading="lazy"></figure>
+  <figure class="rv"><img src="assets/img/gal-pasta.webp" alt="مكرونة" loading="lazy"></figure>
  </div>
 </div></section>
 
@@ -647,8 +660,8 @@ function priceHTML(k,i,big){
  return `<div class="sz">${o.map(x=>`<span>${x.l} <b>${x.price}</b></span>`).join('')}</div>`;
 }
 function thumb(k,name){
- if(k==='sand')return /كبدة/.test(name)?'liver-t':/سجق/.test(name)?'sausage-t':'sand-t';
- return {fried:'fried-t',hawa:'hawa-t',crepe:'crepe-t',cmix:'crepe-t',pasta:'pasta-t',sweet:'sweet-t'}[k]||'';
+ if(k==='sand')return /كبدة/.test(name)?'liver-t':/سجق/.test(name)?'sausage-t':'p-sand-t';
+ return {fried:'p-fried-t',hawa:'hawa-t',crepe:'p-crepe-t',cmix:'p-cmix-t',amix:'p-amix-t',meals:'p-meals-t',pasta:'p-pasta-t',sweet:'sweet-t'}[k]||'';
 }
 const addHTML=(k,i)=>`<div class="addw" data-k="${k}" data-i="${i}"></div>`;
 // ===== menu =====
@@ -657,8 +670,8 @@ $('cats').innerHTML=ORDER.map(([k,t,th,big])=>{const s=S[k];
  return `<div class="cat" id="c-${k}" data-k="${k}"><div class="chd"><div><h3>${s.t}</h3>${s.note?`<p>${s.note}</p>`:''}<div class="cnt">${s.rows.length} صنف</div></div></div>
  <div class="items">${s.rows.map(([name,p,sub,tag],i)=>`<div class="it" data-k="${k}" data-i="${i}" data-s="${(name+' '+(sub||'')+' '+s.t).toLowerCase()}"><div class="tx"><h4>${name}${tag?LBL[tag]:''}</h4>${sub?`<div class="sb">${sub}</div>`:''}${priceHTML(k,i)}</div>${addHTML(k,i)}</div>`).join('')}</div></div>`}).join('');
 // ===== new & offers =====
-const NEW=[['hawa','حواوشي سوبر لطفي','hawa'],['meals','وجبة الأكيل','fried'],['amix','كايزاريتو','sand'],['crepe','برجر فراخ','crepe','كريب برجر فراخ']];
-const OFF=[['cmix','كريب المعلم','crepe'],['hawa','حواوشي عمو لطفي','hawa2'],['meals','وجبة ميكس مقليات','fried']];
+const NEW=[['hawa','حواوشي سوبر لطفي','hawa'],['meals','وجبة الأكيل','p-meals'],['amix','كايزاريتو','p-amix'],['crepe','برجر فراخ','p-crepe','كريب برجر فراخ']];
+const OFF=[['cmix','كريب المعلم','p-cmix'],['hawa','حواوشي عمو لطفي','hawa2'],['meals','وجبة ميكس مقليات','p-meals']];
 const idx=(k,n)=>S[k].rows.findIndex(r=>r[0]===n);
 const pcard=(k,i,img,title,star)=>{const r=S[k].rows[i];return `<article class="pc txt rv"><div class="bd"><span class="tg ${star?'gold':''}">${star?'★ مميز':'جديد'}</span><h3>${title||r[0]}</h3><div class="d">${r[2]||S[k].note||S[k].t}</div><div class="ft">${priceHTML(k,i,1)}${addHTML(k,i)}</div></div></article>`};
 $('newGrid').innerHTML=NEW.map(([k,n,img,t])=>pcard(k,idx(k,n),img,t,0)).join('');
@@ -761,7 +774,7 @@ function sendOrder(){
 }
 // ===== v2 sections =====
 const minPrice=k=>{let m=Infinity;S[k].rows.forEach((r,i)=>opts(k,i).forEach(o=>{if(o.price!=null&&o.price<m)m=o.price}));return m===Infinity?null:m};
-const TILE_IMG={sand:'sand',fried:'fried',hawa:'hawa',crepe:'crepe',cmix:'crepe-t',amix:'sausage-t',meals:'hawa2',pasta:'pasta-t',sweet:'sweet',salad:'',fries:'',rice:'',wara:'',scale:''};
+const TILE_IMG={sand:'p-sand',fried:'p-fried',hawa:'hawa',crepe:'p-crepe',cmix:'p-cmix',amix:'p-amix2',meals:'p-meals',pasta:'p-pasta',sweet:'sweet',salad:'',fries:'',rice:'',wara:'',scale:''};
 $('catN').textContent=ORDER.length;
 $('ctiles').innerHTML=ORDER.map(([k,t])=>{const im=TILE_IMG[k],mp=minPrice(k);
  return `<a class="ctile rv${im?'':' np'}" href="#c-${k}">${im?`<img src="${IMG+im}.webp" alt="" loading="lazy">`:''}<b>${t}</b><small>${S[k].rows.length} صنف${mp!=null?` • من <i>${mp} ج</i>`:''}</small></a>`}).join('');
