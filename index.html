@@ -312,6 +312,14 @@ footer .cr img{height:40px;border-radius:6px}
 .emptyc .ico{width:48px;height:48px;margin:0 auto 10px;opacity:.5;display:block}
 .toast{position:fixed;z-index:100;left:50%;top:calc(var(--hh) + 12px);transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#fff;color:#111;font-weight:800;padding:10px 18px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .3s var(--ease),opacity .3s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* install sheet */
+.sheet.inst{text-align:center;padding-top:24px}
+.sheet.inst img{margin:6px auto 12px;border-radius:22px;box-shadow:0 0 0 3px var(--gold),0 14px 40px -10px rgba(215,25,32,.6)}
+.sheet.inst h4{font-weight:900;font-size:1.45rem}
+.sheet.inst p{color:var(--mute);font-weight:700;margin:6px auto 0;max-width:360px}
+.sheet.inst .isteps{text-align:start}
+.later{display:block;margin:12px auto 0;color:var(--mute);font-weight:800;padding:8px 16px}
+@media(min-width:900px){#instOv{align-items:center}#instOv .sheet{border-radius:26px;border-bottom:1px solid var(--line);max-width:420px}}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -367,9 +375,9 @@ footer .cr img{height:40px;border-radius:6px}
  <div class="wrap"><div class="hgrid">
   <div class="hlogo"><img src="assets/img/logo-hero.webp" alt="عمو لطفي" width="640" height="640" fetchpriority="high"></div>
   <div class="in">
-   <span class="kick">مطعم شعبي • 15 مايو</span>
+   <span class="kick">كبدة • سجق • حواوشي • كريب</span>
    <h1>عمو <span>لطفي</span></h1>
-   <h2>أكل شعبي بطعم زمان</h2>
+   <h2>أكل بطعم زمان</h2>
    <p>كبدة، سجق، حواوشي، كريب، مكرونة وأرز… اختار طلبك من المنيو وابعته على واتساب في أقل من دقيقة.</p>
    <div class="ctas">
     <button class="btn btn-red" data-order><svg class="ico"><use href="#i-cart"/></svg>اطلب الآن</button>
@@ -485,6 +493,16 @@ footer .cr img{height:40px;border-radius:6px}
 <button class="cbar" id="cbar" aria-label="عرض السلة"><span class="c" id="cbN">0</span><span>عرض السلة</span><span class="t" id="cbT">0 ج</span><svg class="ico"><use href="#i-arrow"/></svg></button>
 <div class="ov" id="pickOv"><div class="bg" data-close></div><div class="sheet" id="pick"></div></div>
 <div class="ov" id="cartOv"><div class="bg" data-close></div><div class="sheet" id="cart"></div></div>
+<div class="ov" id="instOv"><div class="bg" data-close></div><div class="sheet inst">
+ <div class="grab"></div>
+ <button class="xbtn" data-close aria-label="إغلاق" style="position:absolute;top:16px;left:16px"><svg class="ico"><use href="#i-x"/></svg></button>
+ <img src="assets/icon-192.png" alt="" width="84" height="84">
+ <h4>ثبّت تطبيق عمو لطفي</h4>
+ <p>اطلب أسرع… لوجو عمو لطفي هيبقى على شاشة موبايلك، تفتحه وتطلب على طول.</p>
+ <button class="btn btn-red full" id="instGo"><svg class="ico"><use href="#i-dl"/></svg>تثبيت التطبيق</button>
+ <div class="isteps" id="isteps2"></div>
+ <button class="later" id="instLater">مش دلوقتي</button>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/menu-data.js"></script>
@@ -654,16 +672,28 @@ let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 addEventListener('appinstalled',()=>{toast('التطبيق اتثبت على موبايلك');$('isteps').classList.remove('on')});
 const st=(n,h)=>`<div class="r"><i>${n}</i><span>${h}</span></div>`;
-$('dlBtn').onclick=async()=>{
- if(standalone){toast('انت فاتح التطبيق بالفعل');return}
- if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
+function steps(){
  let w='',s='';
- if(inApp){w='انت فاتح من جوه تطبيق تاني… افتح الموقع في المتصفح الأول';s=st(1,'دوس على <b>•••</b> فوق')+st(2,'اختار <b>فتح في المتصفح</b>')+st(3,'دوس تاني على <b>حمّل التطبيق</b>')}
+ if(inApp){w='انت فاتح من جوه تطبيق تاني… افتح الموقع في المتصفح الأول';s=st(1,'دوس على <b>•••</b> فوق')+st(2,'اختار <b>فتح في المتصفح</b>')+st(3,'هيظهرلك التثبيت تاني')}
  else if(isIOS&&otherIOS){s=st(1,'دوس على زرار المشاركة <b>⬆️</b> جنب اللينك')+st(2,'اختار <b>Add to Home Screen</b>')+st(3,'دوس <b>Add</b> وهتلاقي لوجو عمو لطفي على شاشتك')}
  else if(isIOS){s=st(1,'دوس على <b>•••</b> أو زرار المشاركة <b>⬆️</b> في المتصفح')+st(2,'اختار <b>Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية)')+st(3,'دوس <b>Add</b> وهتلاقي لوجو عمو لطفي على شاشتك')}
  else{s=st(1,'دوس على <b>⋮</b> في المتصفح')+st(2,'اختار <b>Install app</b> أو <b>Add to Home screen</b>')+st(3,'دوس <b>Install</b> وهتلاقي لوجو عمو لطفي على شاشتك')}
- const box=$('isteps');box.innerHTML=(w?`<div class="w">${w}</div>`:'')+s;box.classList.add('on');
-};
+ return (w?`<div class="w">${w}</div>`:'')+s;
+}
+async function install(box){
+ if(standalone){toast('انت فاتح التطبيق بالفعل');return}
+ if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')closeOv('instOv');return}
+ box.innerHTML=steps();box.classList.add('on');
+}
+$('dlBtn').onclick=()=>install($('isteps'));
+$('instGo').onclick=()=>install($('isteps2'));
+$('instLater').onclick=()=>{closeOv('instOv');sessionStorage.setItem('al_inst','1')};
+$('instOv').addEventListener('click',e=>{if(e.target.closest('[data-close]'))sessionStorage.setItem('al_inst','1')});
+const mobile=isIOS||/android/i.test(UA);
+if(!standalone&&!sessionStorage.getItem('al_inst')){
+ const show=()=>{if(!$('instOv').classList.contains('on')&&!document.querySelector('.ov.on'))openOv('instOv')};
+ if(mobile)setTimeout(show,900);else addEventListener('beforeinstallprompt',()=>setTimeout(show,600));
+}
 </script>
 </body>
 </html>
