@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمو لطفي | كبدة • سجق • حواوشي • كريب - 15 مايو</title>
+<meta name="description" content="مطعم عمو لطفي في 15 مايو - كبدة، سجق، حواوشي، كريب، مكرونة وأرز. شوف المنيو واطلب دلوقتي.">
+<meta property="og:title" content="عمو لطفي - المنيو الجديد">
+<meta property="og:description" content="كبدة • سجق • حواوشي • كريب • مكرونة • أرز — 15 مايو">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:Cairo;src:url(assets/Cairo.ttf);font-weight:200 1000;font-display:swap}
+@font-face{font-family:Lalezar;src:url(assets/Lalezar.ttf);font-display:swap}
+:root{--red:#e31b1b;--red2:#8f0c0c;--gold:#f6a623;--gold2:#ffd23a;--bg:#0b0808;--card:#171111;--line:rgba(246,166,35,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:#fff;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:url(assets/doodles.svg) center/900px repeat;opacity:.05;pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1150px,92vw);margin-inline:auto;position:relative;z-index:1}
+.gold{background:linear-gradient(180deg,#fff6b0,var(--gold2) 45%,#f59b0a 80%,#c96a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-weight:900;border-radius:50px;padding:.55em 1.4em .7em;transition:transform .15s,box-shadow .15s;cursor:pointer;border:0;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red2)}
+.btn.ghost{border:2px solid var(--gold);color:var(--gold2)}
+.brush{display:inline-block;font-weight:1000;color:#fff;padding:.25em 1.2em .4em;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44' preserveAspectRatio='none'%3E%3Cpath fill='%23e31b1b' d='M3 9 L14 5 L40 7 L70 3 L104 6 L140 2 L172 5 L197 3 L193 11 L199 17 L194 24 L198 31 L192 39 L160 37 L128 41 L92 38 L58 42 L26 38 L6 40 L9 33 L1 27 L7 21 L2 14 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wa{background:#25d366;color:#fff;box-shadow:0 5px 0 #128c3e}
+.fb{background:#1877f2;color:#fff;box-shadow:0 5px 0 #0d4fae}
+.hdr-r{display:flex;gap:8px;align-items:center}
+.fbi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1877f2}
+@media(max-width:520px){.brand b{font-size:1.35rem;white-space:nowrap}.brand img{width:40px;height:40px}.hdr-r .btn{font-size:.85rem;padding:.45em 1em .6em;white-space:nowrap}.fbi{width:36px;height:36px}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,8,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold)}
+.brand b{font-family:Lalezar;font-weight:400;font-size:1.7rem;line-height:1}
+nav{display:flex;gap:22px;font-weight:800}
+nav a:hover{color:var(--gold2)}
+@media(max-width:760px){nav{display:none}}
+/* hero */
+.hero{position:relative;padding:60px 0 40px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:50%;top:40%;width:900px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(227,27,27,.35),transparent 65%);z-index:0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}
+.hero h1{font-family:Lalezar;font-weight:400;font-size:clamp(3.4rem,9vw,6.5rem);line-height:1;filter:drop-shadow(0 5px 0 var(--red2))}
+.hero .tag{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:800;margin:14px 0 6px}
+.hero .tag span{color:var(--gold2)}
+.hero .addr{color:#cbbfae;font-weight:700;margin-bottom:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .pic{position:relative}
+.hero .pic .logo{position:absolute;top:-10px;left:6%;width:28%;border-radius:50%;border:5px solid var(--gold);box-shadow:0 0 40px rgba(246,166,35,.4);z-index:2}
+.hero .pic .food{filter:drop-shadow(0 30px 30px rgba(0,0,0,.6)) saturate(1.25) contrast(1.1);transform:rotate(-5deg);animation:float 5s ease-in-out infinite}
+.steam{position:absolute;inset:-10% 20% 50%;filter:blur(18px);opacity:.25;background:radial-gradient(ellipse 18% 50% at 35% 60%,#fff,transparent),radial-gradient(ellipse 15% 45% at 60% 50%,#fff,transparent);animation:rise 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-3deg) translateY(-10px)}}
+@keyframes rise{50%{opacity:.4;transform:translateY(-14px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .ctas{justify-content:center}.hero .pic{order:-1;max-width:460px;margin:auto}}
+.hero .pic .biglogo{width:min(400px,75%);margin:auto;border-radius:50%;border:8px solid var(--gold);box-shadow:0 0 0 6px var(--red),0 0 70px rgba(246,166,35,.45);animation:float 5s ease-in-out infinite}
+@media(max-width:820px){.hero .pic .biglogo{width:min(260px,65%)}}
+/* sections */
+section{position:relative;z-index:1;padding:56px 0}
+.sh{text-align:center;margin-bottom:28px}
+.sh .brush{font-size:clamp(1.6rem,4vw,2.3rem)}
+.sh p{color:#cbbfae;font-weight:700;margin-top:8px}
+/* new */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.nc{position:relative;background:linear-gradient(180deg,#241515,var(--card));border:2px solid var(--line);border-radius:22px;padding:28px 18px 20px;text-align:center;transition:transform .2s,border-color .2s}
+.nc:hover{transform:translateY(-4px);border-color:var(--gold)}
+.nc .t{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);font-weight:900;font-size:.85rem;padding:2px 16px 4px;border-radius:20px}
+.nc h3{font-size:1.35rem;font-weight:900;line-height:1.3}
+.nc p{color:#ff9a2e;font-weight:700;font-size:.9rem;min-height:2.6em;margin:6px 0}
+.nc .pr{font-family:Lalezar;font-size:2.6rem;line-height:1;color:var(--gold2)}
+.nc .pr small{font-family:Cairo;font-size:1rem;color:#fff}
+.strip{margin-top:34px;border-radius:22px;overflow:hidden;border:2px solid var(--line)}
+/* menu */
+.tools{position:sticky;top:68px;z-index:20;background:rgba(11,8,8,.92);backdrop-filter:blur(8px);padding:12px 0;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.search{width:100%;font-family:inherit;font-size:1rem;font-weight:700;background:#1a1212;border:2px solid var(--line);color:#fff;border-radius:50px;padding:.6em 1.2em;outline:none;margin-bottom:10px}
+.search:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-weight:800;font-size:.95rem;padding:.3em 1em .45em;border-radius:40px;border:2px solid var(--line);background:#160f0f;color:#fff;cursor:pointer;font-family:inherit}
+.chip.on,.chip:hover{background:var(--red);border-color:var(--red)}
+.grid{columns:2 460px;column-gap:22px}
+.cat{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 12px;margin-bottom:22px}
+.cat h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.cat h3 .brush{font-size:1.35rem}
+.cat .note{color:var(--gold2);font-weight:700;font-size:.85rem;margin-bottom:6px}
+table{width:100%;border-collapse:collapse}
+th{color:var(--gold2);font-size:.8rem;font-weight:900;padding:2px 4px 6px;text-align:center;white-space:nowrap}
+td{padding:7px 4px;border-bottom:1px dashed rgba(255,255,255,.08);font-weight:800;vertical-align:middle}
+td.n{width:100%}
+td.p{text-align:center;font-weight:1000;white-space:nowrap;min-width:2.6em;color:#fff}
+td.p.x{color:#665}
+td.day{text-align:center;color:var(--gold2);font-size:.85rem;white-space:nowrap}
+tr.sub td{color:#ff9a2e;font-size:.82rem;font-weight:700;padding-top:0;border-bottom:1px dashed rgba(255,255,255,.08)}
+tr.has-sub td{border-bottom:0}
+.b{font-size:.72rem;font-weight:900;border-radius:10px;padding:0 7px 2px;margin-inline-start:6px;vertical-align:2px;white-space:nowrap}
+.b.new{background:var(--red)}.b.hot{background:#3a1a10;color:#ffb070}.b.star{background:#3a2d0a;color:var(--gold2)}
+.grid{columns:2 440px}
+@media(max-width:600px){.cat{padding:14px 10px 8px;overflow-x:auto}td{padding:6px 3px;font-size:.9rem}td.p{min-width:2.1em}th{font-size:.66rem;padding:2px 2px 6px;white-space:normal;line-height:1.2}.b{font-size:.62rem;padding:0 5px 1px}}
+.empty{text-align:center;color:#cbbfae;font-weight:800;padding:30px;display:none}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;border:2px solid var(--line)}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr)}}
+/* order */
+.order{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:stretch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.phones{display:grid;gap:12px;margin-top:14px}
+.phones a{display:flex;align-items:center;justify-content:space-between;background:#221515;border:2px solid var(--line);border-radius:16px;padding:12px 18px;font-weight:900;font-size:1.25rem;direction:ltr}
+.phones a:hover{border-color:var(--gold)}
+.phones a span{direction:rtl;font-size:.9rem;background:var(--red);padding:2px 14px 4px;border-radius:20px}
+.qrb{display:flex;align-items:center;gap:18px;margin-top:18px}
+.qrb img{width:130px;background:#fff;border-radius:12px;padding:6px}
+.map{border-radius:18px;overflow:hidden;border:2px solid var(--line);height:100%;min-height:300px}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;filter:grayscale(.2) contrast(1.05)}
+@media(max-width:820px){.order{grid-template-columns:1fr}}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 0 90px;text-align:center;color:#a99}
+footer .cr{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+footer .cr img{height:46px}
+.fab{position:fixed;bottom:18px;left:18px;z-index:60;font-size:1.1rem;padding:.7em 1.5em .85em}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#"><img src="assets/logo.png" alt="لوجو عمو لطفي"><b class="gold">عمو لطفي</b></a>
+ <nav><a href="#new">الجديد</a><a href="#menu">المنيو</a><a href="#gallery">من مطبخنا</a><a href="#order">اطلب</a></nav>
+ <div class="hdr-r"><a class="fbi" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg></a><a class="btn red" href="tel:01123384636">📞 اطلب دلوقتي</a></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <h1 class="gold">عمو لطفي</h1>
+  <div class="tag">كبدة • سجق • حواوشي • كريب • مكرونة • أرز<br><span>أكل شعبي بطعم زمان… وأصناف جديدة كل يوم</span></div>
+  <div class="addr">📍 15 مايو - مجاورة 3 - أمام مستشفى 15 مايو</div>
+  <div class="ctas"><a class="btn red" href="#menu">🍽️ شوف المنيو</a><a class="btn wa" href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg> اطلب واتساب</a><a class="btn ghost" href="#order">📞 أرقام الطلب</a><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> صفحتنا على فيسبوك</a></div>
+ </div>
+ <div class="pic"><img class="biglogo" src="assets/logo.png" alt="لوجو عمو لطفي"></div>
+</div></div>
+
+<section id="new"><div class="wrap">
+ <div class="sh"><span class="brush">الجديد عندنا 🔥</span><p>أصناف نزلت جديد في المنيو… لازم تجربها</p></div>
+ <div class="news" id="news"></div>
+ <div class="strip"><img src="assets/foodrow.jpg" alt="مكرونة، كريب، حواوشي، سجق، كبدة"></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+ <div class="sh"><span class="brush">المنيو</span><p>كل الأسعار بالجنيه المصري</p></div>
+ <div class="tools"><input class="search" id="q" type="search" placeholder="🔍 دوّر على صنف… (مثلاً: كبدة، زنجر)"><div class="chips" id="chips"></div></div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty">مفيش صنف بالاسم ده 🤔</div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+ <div class="sh"><span class="brush">من مطبخنا</span></div>
+ <div class="gal"><img src="assets/g1.jpg" alt="سندوتشات وحواوشي" loading="lazy"><img src="assets/g2.jpg" alt="كريب" loading="lazy"><img src="assets/g3.jpg" alt="حواوشي بالجبنة" loading="lazy"><img src="assets/g4.jpg" alt="كريب شيكولاتة" loading="lazy"></div>
+</div></section>
+
+<section id="order"><div class="wrap">
+ <div class="sh"><span class="brush">اطلب دلوقتي</span><p>اتصل بينا ونوصلك لحد البيت</p></div>
+ <div class="order">
+  <div class="box">
+   <h3 style="font-size:1.4rem;font-weight:900">أرقام الطلب والتوصيل</h3>
+   <div class="phones">
+    <a href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener" style="border-color:#25d366">01123384636 <span style="background:#25d366">واتساب</span></a>
+    <a href="tel:01123384636">01123384636 <span>اتصل</span></a>
+    <a href="tel:01122618436">01122618436 <span>اتصل</span></a>
+    <a href="tel:01098453664">01098453664 <span>اتصل</span></a>
+   </div>
+   <div class="qrb"><img src="assets/qr.png" alt="QR المنيو"><div><b style="font-size:1.15rem">امسح الكود</b><br><span style="color:#cbbfae;font-weight:700">وافتح صورة المنيو على موبايلك</span></div></div>
+   <a class="btn fb" style="margin-top:18px" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> تابعنا على فيسبوك</a>
+   <p style="margin-top:16px;font-weight:800">📍 15 مايو - مجاورة 3 - أمام مستشفى 15 مايو</p>
+  </div>
+  <div class="map"><iframe loading="lazy" title="موقع عمو لطفي" src="https://maps.google.com/maps?q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%2015%20%D9%85%D8%A7%D9%8A%D9%88%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%88%D8%B1%D8%A9%203&hl=ar&z=15&output=embed"></iframe></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b class="gold" style="font-family:Lalezar;font-weight:400;font-size:1.8rem">عمو لطفي</b></div>
+ <div style="margin:8px 0"><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> فيسبوك</a></div>
+ <div>© <span id="yr"></span> عمو لطفي - 15 مايو</div>
+ <div class="cr"><span>تصميم</span><img src="assets/alalamia.png" alt="العالمية للدعاية والإعلان"></div>
+</div></footer>
+
+<a class="btn wa fab" href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg> اطلب واتساب</a>
+
+<script src="assets/menu-data.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const ORDER=[['sand','السندوتشات'],['fried','المقلية'],['crepe','الكريب'],['cmix','ميكسات الكريب'],['amix','ميكسات عمو لطفي'],['hawa','حواوشي'],['meals','الوجبات'],['pasta','المكرونة'],['rice','الأرز'],['fries','البطاطس'],['wara','الورق والتحابيش'],['scale','الموازين'],['salad','السلطات'],['sweet','الحلو']];
+const BADGE={new:'<span class="b new">جديد</span>',hot:'<span class="b hot">🔥 حار</span>',star:'<span class="b star">★ مميز</span>'};
+function cat(k){
+ const s=S[k],n=Math.max(1,s.cols.length);
+ let h=`<div class="cat" id="c-${k}" data-k="${k}"><h3><span class="brush">${s.t}</span>${s.bignew?'<span class="b new" style="font-size:.9rem">جديد</span>':''}</h3>`;
+ if(s.note)h+=`<div class="note">${s.note}</div>`;
+ h+='<table>';
+ if(s.cols.length)h+=`<tr><th></th>${s.cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ for(const [name,p,sub,tag,single] of s.rows){
+  let c;
+  if(p===D)c=`<td class="day" colspan="${n}">بسعر اليوم</td>`;
+  else if(single&&n>1)c=`<td class="p" colspan="${n}">${p[0]}</td>`;
+  else c=p.map(v=>v===X?'<td class="p x">—</td>':`<td class="p">${v}</td>`).join('');
+  const key=(name+' '+(sub||'')).toLowerCase();
+  h+=`<tr class="it${sub?' has-sub':''}" data-s="${key}"><td class="n">${name}${tag?BADGE[tag]:''}</td>${c}</tr>`;
+  if(sub)h+=`<tr class="sub" data-s="${key}"><td colspan="${n+1}">( ${sub} )</td></tr>`;
+ }
+ return h+'</table></div>';
+}
+document.getElementById('grid').innerHTML=ORDER.map(([k])=>cat(k)).join('');
+const chips=document.getElementById('chips');
+chips.innerHTML=`<button class="chip on" data-k="all">الكل</button>`+ORDER.map(([k,t])=>`<button class="chip" data-k="${k}">${t}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+ document.getElementById('q').value='';filter('');
+ document.querySelectorAll('.cat').forEach(c=>c.style.display=(b.dataset.k==='all'||c.dataset.k===b.dataset.k)?'':'none');
+ document.getElementById('menu').scrollIntoView({behavior:'smooth'})};
+function filter(q){q=q.trim().toLowerCase();let any=false;
+ document.querySelectorAll('.cat').forEach(c=>{let hit=false;c.querySelectorAll('tr[data-s]').forEach(r=>{const ok=!q||r.dataset.s.includes(q);r.style.display=ok?'':'none';if(ok)hit=true});
+  c.style.display=hit?'':'none';if(hit)any=true});
+ document.getElementById('empty').style.display=any?'none':'block'}
+document.getElementById('q').oninput=e=>{chips.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===0));filter(e.target.value)};
+// new items
+const NEW=[['حواوشي سوبر لطفي','لحمة + سجق + زنجر + بسطرمة + ميكس جبن',150],['وجبة الأكيل','3 قطع زنجر + قطعة بانية + 3 قطع شيش',160],['كايزاريتو','3 قطع زنجر + بطاطس + صوصات',90],['كريب برجر فراخ','كريب محشي برجر فراخ',115]];
+document.getElementById('news').innerHTML=NEW.map(([t,d,p])=>`<div class="nc"><span class="t">جديد</span><h3>${t}</h3><p>${d}</p><div class="pr">${p} <small>ج</small></div></div>`).join('');
+</script>
+</body>
+</html>
