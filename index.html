@@ -444,7 +444,7 @@ footer .cr img{height:40px;border-radius:6px}
 
 <header class="hdr" id="hdr"><div class="wrap">
  <a class="brand" href="#top" aria-label="عمو لطفي"><img src="assets/logo.png" alt="لوجو عمو لطفي" width="46" height="46"><b>عمو لطفي</b></a>
- <nav class="nav" aria-label="الأقسام"><a href="#cats-idx">الأقسام</a><a href="#budget">على قد جيبك</a><a href="#menu">المنيو</a><a href="#menu-img">صورة المنيو</a><a href="#offers">العروض</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
+ <nav class="nav" aria-label="الأقسام"><a href="#cats-idx">الأقسام</a><a href="#budget">على قد جيبك</a><a href="#menu">المنيو</a><a href="#menu-img">صورة المنيو</a><a href="#offers">العروض</a><a href="wheel.html" data-wheel hidden>عجلة الحظ</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
  <div class="hsoc">
   <a class="sbtn" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
   <a class="sbtn" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a>
@@ -456,7 +456,7 @@ footer .cr img{height:40px;border-radius:6px}
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-dclose></div><div class="pnl">
  <div class="top"><a class="brand" href="#top" data-dclose><img src="assets/logo.png" alt="" width="46" height="46"><b>عمو لطفي</b></a><button class="xbtn" data-dclose aria-label="إغلاق"><svg class="ico"><use href="#i-x"/></svg></button></div>
- <nav><a href="#cats-idx" data-dclose>الأقسام</a><a href="#budget" data-dclose>على قد جيبك</a><a href="#new" data-dclose>الجديد</a><a href="#menu" data-dclose>المنيو</a><a href="#menu-img" data-dclose>صورة المنيو</a><a href="#offers" data-dclose>العروض</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#gallery" data-dclose>من مطبخنا</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
+ <nav><a href="#cats-idx" data-dclose>الأقسام</a><a href="#budget" data-dclose>على قد جيبك</a><a href="#new" data-dclose>الجديد</a><a href="wheel.html" data-wheel hidden>عجلة الحظ</a><a href="#menu" data-dclose>المنيو</a><a href="#menu-img" data-dclose>صورة المنيو</a><a href="#offers" data-dclose>العروض</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#gallery" data-dclose>من مطبخنا</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
  <button class="btn btn-red full" data-order data-dclose><svg class="ico"><use href="#i-cart"/></svg>اطلب الآن</button>
  <div class="soc">
   <a href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg class="ico"><use href="#i-fb"/></svg>Facebook</a>
@@ -605,6 +605,7 @@ footer .cr img{height:40px;border-radius:6px}
   <a class="sc rv" href="https://wa.me/201123384636" target="_blank" rel="noopener"><div class="bx wa"><svg class="ico"><use href="#i-wa"/></svg></div><div><b>WhatsApp</b><span><bdi>01123384636</bdi></span></div><svg class="ico arr"><use href="#i-ext"/></svg></a>
  </div>
 </div></section>
+<p id="counts" hidden style="text-align:center;margin:12px 0">👀 الزيارات: <b id="cVisits"></b> — 🛒 طلبات اتبعتت على واتساب: <b id="cOrders"></b></p>
 <section class="closing"><div class="wrap">
  <span class="ttl rv">الجوع مبيستناش… <em>وعمو لطفي كمان</em></span>
  <p class="rv">اختار، ابعت، واستلم طلبك سخن</p>
@@ -771,6 +772,7 @@ function sendOrder(){
  L.push('━━━━━━━━━━',`💰 *الإجمالي: ${t+dl} ج*${day?' + أصناف بسعر اليوم':''}`,'',`👤 الاسم: ${info.name}`,`📞 الموبايل: ${info.phone}`,dl?`🛵 توصيل (داخل 15 مايو)\n📍 العنوان: ${info.addr}`:'🏪 استلام من المطعم');
  if(note)L.push(`📝 ملاحظات: ${note}`);
  const url=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(L.join('\n'))}`;
+ if(typeof LOTFY_API!=='undefined'&&LOTFY_API)navigator.sendBeacon(LOTFY_API,JSON.stringify({action:'order',phone:info.phone.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^20/,'0'),text:'الإجمالي '+(t+dl)+' ج'}));
  cart=[];save();sync();closeOv('cartOv');toast('كمّل الإرسال من واتساب');
  setTimeout(()=>{location.href=url},300);
 }
@@ -873,6 +875,16 @@ const mobile=isIOS||/android/i.test(UA);
 if(!standalone&&!sessionStorage.getItem('al_inst')){
  const show=()=>{if(!$('instOv').classList.contains('on')&&!document.querySelector('.ov.on'))openOv('instOv')};
  if(mobile)setTimeout(show,900);else addEventListener('beforeinstallprompt',()=>setTimeout(show,600));
+}
+</script>
+<script src="assets/api.js"></script>
+<script>
+if(LOTFY_API){
+ document.querySelectorAll('[data-wheel]').forEach(a=>a.hidden=false);
+ let seen=false;try{seen=sessionStorage.getItem('al_seen');sessionStorage.setItem('al_seen','1')}catch(e){}
+ fetch(LOTFY_API,{method:'POST',body:JSON.stringify({action:seen?'stats':'visit'})}).then(r=>r.json()).then(j=>{
+  document.getElementById('cVisits').textContent=j.visits;document.getElementById('cOrders').textContent=j.orders;document.getElementById('counts').hidden=false;
+ }).catch(()=>{});
 }
 </script>
 </body>
