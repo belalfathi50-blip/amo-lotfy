@@ -31,7 +31,7 @@ img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:900;border-radius:50px;padding:.55em 1.4em .7em;transition:transform .15s,box-shadow .15s;cursor:pointer;border:0;font-family:inherit;font-size:1rem}
 .btn:hover{transform:translateY(-2px)}
 .btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red2)}
-.btn.ghost{border:2px solid var(--gold);color:var(--gold2)}
+.btn.ghost{border:2px solid var(--gold);color:var(--gold2);background:transparent}
 .brush{display:inline-block;font-weight:1000;color:#fff;padding:.25em 1.2em .4em;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44' preserveAspectRatio='none'%3E%3Cpath fill='%23e31b1b' d='M3 9 L14 5 L40 7 L70 3 L104 6 L140 2 L172 5 L197 3 L193 11 L199 17 L194 24 L198 31 L192 39 L160 37 L128 41 L92 38 L58 42 L26 38 L6 40 L9 33 L1 27 L7 21 L2 14 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .wa{background:#25d366;color:#fff;box-shadow:0 5px 0 #128c3e}
@@ -184,6 +184,19 @@ body.hascart .fab{display:none}
 @media(max-width:520px){#instBtn{display:none!important}}
 .instrow{display:none;margin-top:12px}
 .instrow.on{display:flex}
+
+.arrow{position:fixed;z-index:95;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:2.6rem;display:none;animation:bob 1s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 4px 8px #000)}
+.arrow.on{display:block}.arrow.top{bottom:auto;top:4px;left:auto;right:14px;transform:none}
+@keyframes bob{50%{translate:0 10px}}
+.arrow.top{animation-name:bobt}@keyframes bobt{50%{translate:0 -8px}}
+.banner{position:fixed;z-index:80;left:10px;right:10px;top:76px;max-width:520px;margin:auto;display:none;align-items:center;gap:10px;background:#1d1414;border:2px solid var(--gold);border-radius:18px;padding:10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.6);animation:up .3s}
+.banner.on{display:flex}
+.banner img{width:46px;height:46px;border-radius:12px}
+.banner div{flex:1;line-height:1.3}.banner b{display:block;font-weight:1000}.banner span{font-size:.8rem;color:#cbbfae;font-weight:700}
+.banner .btn{padding:.35em 1em .5em;font-size:.95rem}
+.banner .x{width:30px;height:30px;border-radius:50%;border:0;background:#2a1c1c;color:#fff;cursor:pointer}
+.steps b{color:var(--gold2)}
+#iosOv .sheet{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -256,12 +269,12 @@ body.hascart .fab{display:none}
 <div class="ov" id="cartOv"><div class="sheet" id="cart"></div></div>
 <div class="ov" id="iosOv"><div class="sheet">
  <div class="hd"><h4>📲 حمّل تطبيق عمو لطفي</h4><button class="x" data-close>✕</button></div>
- <div class="steps">
-  <div><i>1</i><span>دوس على زرار المشاركة <b style="color:var(--gold2)">Share ⬆️</b> في Safari</span></div>
-  <div><i>2</i><span>انزل واختار <b style="color:var(--gold2)">Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية)</span></div>
-  <div><i>3</i><span>دوس <b style="color:var(--gold2)">Add</b> وهتلاقي لوجو عمو لطفي على شاشتك</span></div>
- </div>
+ <div class="small" id="instWhere" style="margin:-4px 0 6px"></div>
+ <div class="steps" id="instSteps"></div>
+ <button class="btn ghost big" data-close>تمام 👍</button>
 </div></div>
+<div class="arrow" id="instArrow">⬇️</div>
+<div class="banner" id="instBanner"><img src="assets/icon-192.png" alt=""><div><b>تطبيق عمو لطفي</b><span>اطلب أسرع من على شاشة موبايلك</span></div><button class="btn red" id="instBtn3">تثبيت</button><button class="x" id="bnX" aria-label="إغلاق">✕</button></div>
 <div class="toast" id="toast"></div>
 <script src="assets/menu-data.js"></script>
 <script>
@@ -400,18 +413,55 @@ function sendOrder(){
 renderBar();
 // ===== install (PWA) =====
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const UA=navigator.userAgent;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/android/i.test(UA);
+const inApp=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|Snapchat|TikTok|musical_ly|Twitter/i.test(UA);
+const isCriOS=/CriOS|FxiOS|EdgiOS/i.test(UA);
+const mobile=isIOS||isAndroid;
 let deferred=null;const ib=$('instBtn');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)showInst()});
-if(isIOS&&!standalone)showInst();
-ib.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;hideInst()}else openOv('iosOv')};
-window.addEventListener('appinstalled',()=>hideInst());
-
-function showInst(){ib.classList.add('on');$('instRow').classList.add('on')}
-function hideInst(){ib.classList.remove('on');$('instRow').classList.remove('on')}
-$('instBtn2').onclick=()=>ib.onclick();
-
+function showInst(){if(standalone)return;ib.classList.add('on');$('instRow').classList.add('on')}
+function hideInst(){ib.classList.remove('on');$('instRow').classList.remove('on');$('instBanner').classList.remove('on')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInst()});
+window.addEventListener('appinstalled',()=>{hideInst();toast('✅ التطبيق اتثبت على موبايلك')});
+const st=(n,h)=>`<div><i>${n}</i><span>${h}</span></div>`;
+function guide(){
+ let where='',steps='',arrow=null;
+ if(inApp){
+  where='انت فاتح من جوه فيسبوك/انستجرام… لازم تفتح الموقع في المتصفح الأول';
+  steps=st(1,'دوس على <b>•••</b> فوق على الشمال أو اليمين')+st(2,`اختار <b>${isIOS?'Open in Safari / فتح في المتصفح':'Open in Chrome / فتح في المتصفح'}</b>`)+st(3,'هيفتح الموقع… دوس تاني على <b>📲 حمّل التطبيق</b>');
+  arrow='top';
+ }else if(isIOS&&isCriOS){
+  where='انت فاتح من Chrome على الأيفون';
+  steps=st(1,'دوس على زرار المشاركة <b>⬆️</b> فوق جنب اللينك')+st(2,'انزل واختار <b>Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية)')+st(3,'دوس <b>Add</b> وهتلاقي لوجو عمو لطفي على شاشتك 🎉');
+  arrow='top';
+ }else if(isIOS){
+  where='انت فاتح من Safari على الأيفون';
+  steps=st(1,'دوس على <b>•••</b> أو زرار المشاركة <b>⬆️</b> تحت')+st(2,'دوس <b>Share</b> لو ظهرت، وبعدين انزل واختار <b>Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية)')+st(3,'دوس <b>Add</b> وهتلاقي لوجو عمو لطفي على شاشتك 🎉');
+  arrow='bottom';
+ }else{
+  where='من على الأندرويد';
+  steps=st(1,'دوس على <b>⋮</b> فوق جنب اللينك')+st(2,'اختار <b>Install app</b> أو <b>Add to Home screen</b> (إضافة إلى الشاشة الرئيسية)')+st(3,'دوس <b>Install</b> وهتلاقي لوجو عمو لطفي على شاشتك 🎉');
+  arrow='top';
+ }
+ $('instWhere').textContent=where;$('instSteps').innerHTML=steps;
+ const ar=$('instArrow');ar.className='arrow on'+(arrow==='top'?' top':'');ar.textContent=arrow==='top'?'⬆️':'⬇️';
+ openOv('iosOv');
+}
+$('iosOv').addEventListener('click',e=>{if(e.target.id==='iosOv'||e.target.closest('[data-close]'))$('instArrow').className='arrow'});
+async function install(){
+ $('instBanner').classList.remove('on');
+ if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')hideInst();return}
+ guide();
+}
+ib.onclick=install;$('instBtn2').onclick=install;$('instBtn3').onclick=install;
+$('bnX').onclick=()=>{$('instBanner').classList.remove('on');localStorage.setItem('al_bn',Date.now())};
+if(mobile&&!standalone){
+ showInst();
+ const last=+localStorage.getItem('al_bn')||0;
+ if(Date.now()-last>864e5)setTimeout(()=>{if(!document.querySelector('.ov.on'))$('instBanner').classList.add('on')},3500);
+}
 </script>
 </body>
 </html>
