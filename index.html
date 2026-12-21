@@ -37,8 +37,12 @@ img{max-width:100%;display:block}
 .wa{background:#25d366;color:#fff;box-shadow:0 5px 0 #128c3e}
 .fb{background:#1877f2;color:#fff;box-shadow:0 5px 0 #0d4fae}
 .hdr-r{display:flex;gap:8px;align-items:center}
+.tt{background:#000;color:#fff;border:2px solid #25f4ee;box-shadow:0 5px 0 #fe2c55}
+.tti{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#000;border:2px solid #fe2c55}
+@media(max-width:520px){.tti{width:36px;height:36px}}
 .fbi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1877f2}
 @media(max-width:520px){.brand b{font-size:1.35rem;white-space:nowrap}.brand img{width:40px;height:40px}.hdr-r .btn{font-size:.85rem;padding:.45em 1em .6em;white-space:nowrap}.fbi{width:36px;height:36px}}
+@media(max-width:420px){.brand b{display:none}}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(11,8,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
@@ -203,7 +207,7 @@ body.hascart .fab{display:none}
 <header><div class="wrap">
  <a class="brand" href="#"><img src="assets/logo.png" alt="لوجو عمو لطفي"><b class="gold">عمو لطفي</b></a>
  <nav><a href="#new">الجديد</a><a href="#menu">المنيو</a><a href="#gallery">من مطبخنا</a><a href="#order">اطلب</a></nav>
- <div class="hdr-r"><button class="btn ghost inst" id="instBtn" style="font-size:.85rem;padding:.4em .9em .55em">📲 حمّل التطبيق</button><a class="fbi" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg></a><a class="btn red" href="tel:01123384636">📞 اطلب دلوقتي</a></div>
+ <div class="hdr-r"><button class="btn ghost inst" id="instBtn" style="font-size:.85rem;padding:.4em .9em .55em">📲 حمّل التطبيق</button><a class="fbi" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="صفحة الفيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg></a><a class="tti" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a><a class="btn red" href="tel:01123384636">📞 اطلب دلوقتي</a></div>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -211,7 +215,7 @@ body.hascart .fab{display:none}
   <h1 class="gold">عمو لطفي</h1>
   <div class="tag">كبدة • سجق • حواوشي • كريب • مكرونة • أرز<br><span>أكل شعبي بطعم زمان… وأصناف جديدة كل يوم</span></div>
   <div class="addr">📍 15 مايو - مجاورة 3 - أمام مستشفى 15 مايو</div>
-  <div class="ctas"><a class="btn red" href="#menu">🛒 اطلب من المنيو</a><a class="btn wa" href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg> اطلب واتساب</a><a class="btn ghost" href="#order">📞 أرقام الطلب</a><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> صفحتنا على فيسبوك</a></div>
+  <div class="ctas"><a class="btn red" href="#menu">🛒 اطلب من المنيو</a><a class="btn wa" href="https://wa.me/201123384636?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D9%84%D8%B7%D9%81%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg> اطلب واتساب</a><a class="btn ghost" href="#order">📞 أرقام الطلب</a><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> صفحتنا على فيسبوك</a> <a class="btn tt" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg> تيك توك</a></div>
   <div class="instrow" id="instRow"><button class="btn ghost" id="instBtn2">📲 حمّل تطبيق عمو لطفي على موبايلك</button></div>
  </div>
  <div class="pic"><img class="biglogo" src="assets/logo.png" alt="لوجو عمو لطفي"></div>
@@ -247,7 +251,7 @@ body.hascart .fab{display:none}
     <a href="tel:01098453664">01098453664 <span>اتصل</span></a>
    </div>
    <div class="qrb"><img src="assets/qr.png" alt="QR المنيو"><div><b style="font-size:1.15rem">امسح الكود</b><br><span style="color:#cbbfae;font-weight:700">وافتح صورة المنيو على موبايلك</span></div></div>
-   <a class="btn fb" style="margin-top:18px" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> تابعنا على فيسبوك</a>
+   <a class="btn fb" style="margin-top:18px" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> تابعنا على فيسبوك</a> <a class="btn tt" style="margin-top:18px" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg> تابعنا على تيك توك</a>
    <p style="margin-top:16px;font-weight:800">📍 15 مايو - مجاورة 3 - أمام مستشفى 15 مايو</p>
   </div>
   <div class="map"><iframe loading="lazy" title="موقع عمو لطفي" src="https://maps.google.com/maps?q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%2015%20%D9%85%D8%A7%D9%8A%D9%88%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%88%D8%B1%D8%A9%203&hl=ar&z=15&output=embed"></iframe></div>
@@ -256,7 +260,7 @@ body.hascart .fab{display:none}
 
 <footer><div class="wrap">
  <div><b class="gold" style="font-family:Lalezar;font-weight:400;font-size:1.8rem">عمو لطفي</b></div>
- <div style="margin:8px 0"><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> فيسبوك</a></div>
+ <div style="margin:8px 0"><a class="btn fb" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg> فيسبوك</a> <a class="btn tt" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg> تيك توك</a></div>
  <div>© <span id="yr"></span> عمو لطفي - 15 مايو</div>
  <div class="cr"><span>تصميم</span><img src="assets/alalamia.png" alt="العالمية للدعاية والإعلان"></div>
 </div></footer>
