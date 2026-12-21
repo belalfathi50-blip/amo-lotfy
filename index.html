@@ -661,7 +661,7 @@ function priceHTML(k,i,big){
 }
 function thumb(k,name){
  if(k==='sand')return /كبدة/.test(name)?'liver-t':/سجق/.test(name)?'sausage-t':'p-sand-t';
- return {fried:'p-fried-t',hawa:'hawa-t',crepe:'p-crepe-t',cmix:'p-cmix-t',amix:'p-amix-t',meals:'p-meals-t',pasta:'p-pasta-t',sweet:'sweet-t',wara:'p-wara-t',scale:'p-scale-t'}[k]||'';
+ return {fried:'p-fried-t',hawa:'hawa-t',crepe:'p-crepe-t',cmix:'p-cmix-t',amix:'p-amix-t',meals:'p-meals-t',pasta:'p-pasta-t',sweet:'sweet-t',wara:'p-wara-t',scale:'p-scale-t',rice:'p-rice-t',fries:'p-fries-t',salad:'p-salad-t'}[k]||'';
 }
 const addHTML=(k,i)=>`<div class="addw" data-k="${k}" data-i="${i}"></div>`;
 // ===== menu =====
@@ -774,7 +774,7 @@ function sendOrder(){
 }
 // ===== v2 sections =====
 const minPrice=k=>{let m=Infinity;S[k].rows.forEach((r,i)=>opts(k,i).forEach(o=>{if(o.price!=null&&o.price<m)m=o.price}));return m===Infinity?null:m};
-const TILE_IMG={sand:'p-sand',fried:'p-fried',hawa:'hawa',crepe:'p-crepe',cmix:'p-cmix',amix:'p-amix2',meals:'p-meals',pasta:'p-pasta',sweet:'sweet',salad:'',fries:'',rice:'',wara:'p-wara',scale:'p-scale'};
+const TILE_IMG={sand:'p-sand',fried:'p-fried',hawa:'hawa',crepe:'p-crepe',cmix:'p-cmix',amix:'p-amix2',meals:'p-meals',pasta:'p-pasta',sweet:'sweet',salad:'p-salad',fries:'p-fries',rice:'p-rice',wara:'p-wara',scale:'p-scale'};
 $('catN').textContent=ORDER.length;
 $('ctiles').innerHTML=ORDER.map(([k,t])=>{const im=TILE_IMG[k],mp=minPrice(k);
  return `<a class="ctile rv${im?'':' np'}" href="#c-${k}">${im?`<img src="${IMG+im}.webp" alt="" loading="lazy">`:''}<b>${t}</b><small>${S[k].rows.length} صنف${mp!=null?` • من <i>${mp} ج</i>`:''}</small></a>`}).join('');
