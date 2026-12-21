@@ -1,4 +1,4 @@
-const C='amo-lotfy-v1';
+const C='amo-lotfy-v2';
 const CORE=['./','index.html','assets/menu-data.js','assets/logo.png','assets/Cairo.ttf','assets/Lalezar.ttf','assets/doodles.svg','assets/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

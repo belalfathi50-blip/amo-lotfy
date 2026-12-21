@@ -301,7 +301,7 @@ document.getElementById('q').oninput=e=>{chips.querySelectorAll('.chip').forEach
 const NEW=[['حواوشي سوبر لطفي','لحمة + سجق + زنجر + بسطرمة + ميكس جبن',150,'hawa','حواوشي سوبر لطفي'],['وجبة الأكيل','3 قطع زنجر + قطعة بانية + 3 قطع شيش',160,'meals','وجبة الأكيل'],['كايزاريتو','3 قطع زنجر + بطاطس + صوصات',90,'amix','كايزاريتو'],['كريب برجر فراخ','كريب محشي برجر فراخ',115,'crepe','برجر فراخ']];
 document.getElementById('news').innerHTML=NEW.map(([t,d,p,k,rn])=>`<div class="nc"><span class="t">جديد</span><h3>${t}</h3><p>${d}</p><div class="pr">${p} <small>ج</small></div><button class="btn red ordr" data-k="${k}" data-i="${S[k].rows.findIndex(r=>r[0]===rn)}">🛒 أضف للسلة</button></div>`).join('');
 // ===== cart =====
-const WA_NUM='201123384636';
+const WA_NUM='201123384636',DELIV=25;
 const $=id=>document.getElementById(id);
 let cart=[];try{cart=JSON.parse(localStorage.getItem('al_cart')||'[]')}catch(e){}
 let info={};try{info=JSON.parse(localStorage.getItem('al_info')||'{}')}catch(e){}
@@ -360,13 +360,14 @@ function renderCart(){
  ${cart.map((c,j)=>`<div class="ci"><div><div class="nm">${c.name}</div><div class="op">${c.cat}${c.opt?' • '+c.opt:''}</div></div>
   <div class="pr">${c.price!=null?c.price*c.qty+' ج':'بسعر اليوم'}</div>
   <div class="qty"><button data-c="${j}" data-d="-1">${c.qty>1?'−':'🗑'}</button><span>${c.qty}</span><button data-c="${j}" data-d="1">+</button></div></div>`).join('')}
- <div class="tot"><span>الإجمالي</span><b>${t} ج${day?' + بسعر اليوم':''}</b></div>
- <div class="small">${mode==='delivery'?'الإجمالي من غير مصاريف التوصيل':'استلام من المطعم'}</div>
+ ${mode==='delivery'?`<div class="row2" style="margin-top:10px;font-weight:800"><span>الطلبات</span><span>${t} ج</span></div><div class="row2" style="font-weight:800"><span>🛵 التوصيل</span><span>${DELIV} ج</span></div>`:''}
+ <div class="tot"><span>الإجمالي</span><b>${t+(mode==='delivery'?DELIV:0)} ج${day?' + بسعر اليوم':''}</b></div>
+ <div class="small">${mode==='delivery'?'📍 التوصيل داخل مدينة 15 مايو فقط':'استلام من المطعم - 15 مايو - مجاورة 3 - أمام مستشفى 15 مايو'}</div>
  <div class="fm">
-  <div class="seg"><button data-m="delivery" class="${mode==='delivery'?'on':''}">🛵 توصيل</button><button data-m="pickup" class="${mode==='pickup'?'on':''}">🏪 استلام من المطعم</button></div>
+  <div class="seg"><button data-m="delivery" class="${mode==='delivery'?'on':''}">🛵 توصيل (${DELIV} ج)</button><button data-m="pickup" class="${mode==='pickup'?'on':''}">🏪 استلام من المطعم</button></div>
   <label>الاسم<input id="fName" autocomplete="name" value="${info.name||''}"></label>
   <label>رقم الموبايل<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="${info.phone||''}"></label>
-  ${mode==='delivery'?`<label>العنوان بالتفصيل<textarea id="fAddr" rows="2" placeholder="المجاورة - رقم العمارة - الدور - علامة مميزة">${info.addr||''}</textarea></label>`:''}
+  ${mode==='delivery'?`<label>العنوان بالتفصيل<textarea id="fAddr" rows="2" placeholder="داخل 15 مايو: المجاورة - رقم العمارة - الدور - علامة مميزة">${info.addr||''}</textarea></label>`:''}
   <label>ملاحظات (اختياري)<input id="fNote" placeholder="مثلاً: من غير طحينة / زيادة شطة"></label>
  </div>
  <button class="btn wa big" id="send">إرسال الطلب على واتساب ✅</button>
@@ -388,8 +389,9 @@ function sendOrder(){
  const {t,day}=totals(),note=$('fNote').value.trim();
  const L=['🛒 *طلب جديد من موقع عمو لطفي*','━━━━━━━━━━'];
  cart.forEach(c=>L.push(`• ${c.qty} × ${c.name}${c.opt?' ('+c.opt+')':''}${c.cat&&!c.name.includes(c.cat)?' - '+c.cat:''} = ${c.price!=null?c.price*c.qty+' ج':'بسعر اليوم'}`));
- L.push('━━━━━━━━━━',`💰 *الإجمالي: ${t} ج*${day?' + أصناف بسعر اليوم':''}${mode==='delivery'?' (من غير التوصيل)':''}`,'',
-  `👤 الاسم: ${info.name}`,`📞 الموبايل: ${info.phone}`,mode==='delivery'?`🛵 توصيل\n📍 العنوان: ${info.addr}`:'🏪 استلام من المطعم');
+ if(mode==='delivery')L.push('━━━━━━━━━━',`🧾 الطلبات: ${t} ج`,`🛵 التوصيل: ${DELIV} ج`);
+ L.push('━━━━━━━━━━',`💰 *الإجمالي: ${t+(mode==='delivery'?DELIV:0)} ج*${day?' + أصناف بسعر اليوم':''}`,'',
+  `👤 الاسم: ${info.name}`,`📞 الموبايل: ${info.phone}`,mode==='delivery'?`🛵 توصيل (داخل 15 مايو)\n📍 العنوان: ${info.addr}`:'🏪 استلام من المطعم');
  if(note)L.push(`📝 ملاحظات: ${note}`);
  const url=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(L.join('\n'))}`;
  cart=[];save();renderBar();closeOv('cartOv');toast('✅ كمّل الإرسال من واتساب');
