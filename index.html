@@ -481,7 +481,7 @@ footer .cr img{height:40px;border-radius:6px}
     <a class="btn btn-wa" href="https://wa.me/201123384636" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>واتساب</a>
    </div>
    <div class="facts">
-    <span class="open"><svg class="ico"><use href="#i-clock"/></svg>مفتوحين 24 ساعة</span>
+    <span class="open"><svg class="ico"><use href="#i-clock"/></svg>فاتح 24 ساعة</span>
     <span><svg class="ico"><use href="#i-bike"/></svg>توصيل 25 ج داخل 15 مايو</span>
     <span><svg class="ico"><use href="#i-pin"/></svg>مجاورة 3 - أمام مستشفى 15 مايو</span>
    </div>
@@ -587,7 +587,7 @@ footer .cr img{height:40px;border-radius:6px}
    <h3>العنوان والتوصيل</h3>
    <div class="info">
     <div><svg class="ico"><use href="#i-pin"/></svg><span>15 مايو - مجاورة 3 - أمام مستشفى 15 مايو</span></div>
-    <div><svg class="ico"><use href="#i-clock"/></svg><span>مفتوحين 24 ساعة… الصاج مبيطفيش</span></div>
+    <div><svg class="ico"><use href="#i-clock"/></svg><span>فاتح 24 ساعة… الصاج مبيطفيش</span></div>
     <div><svg class="ico"><use href="#i-bike"/></svg><span>التوصيل بـ 25 ج داخل مدينة 15 مايو فقط</span></div>
    </div>
    <div class="map"><iframe loading="lazy" title="موقع عمو لطفي على الخريطة" src="https://maps.google.com/maps?q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%2015%20%D9%85%D8%A7%D9%8A%D9%88%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%88%D8%B1%D8%A9%203&hl=ar&z=15&output=embed"></iframe></div>
@@ -779,7 +779,7 @@ $('catN').textContent=ORDER.length;
 $('ctiles').innerHTML=ORDER.map(([k,t])=>{const im=TILE_IMG[k],mp=minPrice(k);
  return `<a class="ctile rv${im?'':' np'}" href="#c-${k}">${im?`<img src="${IMG+im}.webp" alt="" loading="lazy">`:''}<b>${t}</b><small>${S[k].rows.length} صنف${mp!=null?` • من <i>${mp} ج</i>`:''}</small></a>`}).join('');
 // ticker
-const TICK=['<span class="g">مفتوحين 24 ساعة</span>','الصاج مولّع','كبدة بالتسبيكة','حواوشي بيقرمش','كريب ملفوف بمزاج','<span class="g">دليفري 25 ج جوه 15 مايو</span>','اطلب على واتساب في دقيقة','<span class="g">01123384636</span>','أكل بطعم زمان'];
+const TICK=['<span class="g">فاتح 24 ساعة</span>','الصاج مولّع','كبدة بالتسبيكة','حواوشي بيقرمش','كريب ملفوف بمزاج','<span class="g">دليفري 25 ج جوه 15 مايو</span>','اطلب على واتساب في دقيقة','<span class="g">01123384636</span>','أكل بطعم زمان'];
 const tk=TICK.map(t=>t.startsWith('<')?t:`<span>${t}</span>`).join('');$('tickTr').innerHTML=tk+tk+tk+tk;
 // signature
 {const k='hawa',i=idx(k,'حواوشي عمو لطفي');if(i>=0){const r=S[k].rows[i];
