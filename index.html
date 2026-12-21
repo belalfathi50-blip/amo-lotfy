@@ -540,10 +540,10 @@ function thumb(k,name){
 }
 const addHTML=(k,i)=>`<div class="addw" data-k="${k}" data-i="${i}"></div>`;
 // ===== menu =====
-$('tabs').innerHTML=ORDER.map(([k,t,th])=>`<a class="tab" href="#c-${k}" data-k="${k}">${th?`<img src="${IMG+th}.webp" alt="" loading="lazy" width="28" height="28">`:''}${t}</a>`).join('');
+$('tabs').innerHTML=ORDER.map(([k,t,th])=>`<a class="tab" href="#c-${k}" data-k="${k}">${t}</a>`).join('');
 $('cats').innerHTML=ORDER.map(([k,t,th,big])=>{const s=S[k];
- return `<div class="cat" id="c-${k}" data-k="${k}"><div class="chd">${big?`<img src="${IMG+big}-t.webp" alt="${t}" loading="lazy" width="76" height="76">`:''}<div><h3>${s.t}</h3>${s.note?`<p>${s.note}</p>`:''}<div class="cnt">${s.rows.length} صنف</div></div></div>
- <div class="items">${s.rows.map(([name,p,sub,tag],i)=>`<div class="it" data-k="${k}" data-i="${i}" data-s="${(name+' '+(sub||'')+' '+s.t).toLowerCase()}">${thumb(k,name)?`<img class="th" src="${IMG+thumb(k,name)}.webp" alt="${name}" loading="lazy" width="72" height="72">`:''}<div class="tx"><h4>${name}${tag?LBL[tag]:''}</h4>${sub?`<div class="sb">${sub}</div>`:''}${priceHTML(k,i)}</div>${addHTML(k,i)}</div>`).join('')}</div></div>`}).join('');
+ return `<div class="cat" id="c-${k}" data-k="${k}"><div class="chd"><div><h3>${s.t}</h3>${s.note?`<p>${s.note}</p>`:''}<div class="cnt">${s.rows.length} صنف</div></div></div>
+ <div class="items">${s.rows.map(([name,p,sub,tag],i)=>`<div class="it" data-k="${k}" data-i="${i}" data-s="${(name+' '+(sub||'')+' '+s.t).toLowerCase()}"><div class="tx"><h4>${name}${tag?LBL[tag]:''}</h4>${sub?`<div class="sb">${sub}</div>`:''}${priceHTML(k,i)}</div>${addHTML(k,i)}</div>`).join('')}</div></div>`}).join('');
 // ===== new & offers =====
 const NEW=[['hawa','حواوشي سوبر لطفي','hawa'],['meals','وجبة الأكيل','fried'],['amix','كايزاريتو','sand'],['crepe','برجر فراخ','crepe','كريب برجر فراخ']];
 const OFF=[['cmix','كريب المعلم','crepe'],['hawa','حواوشي عمو لطفي','hawa2'],['meals','وجبة ميكس مقليات','fried']];
