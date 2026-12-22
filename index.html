@@ -423,27 +423,8 @@ footer .cr img{height:40px;border-radius:6px}
 .live>div:first-child{position:relative}.live>div:first-child::before{content:"";position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;background:#3ddc7a;box-shadow:0 0 0 0 rgba(61,220,122,.7);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,122,0)}100%{box-shadow:0 0 0 0 rgba(61,220,122,0)}}
 @media(max-width:900px){.live{grid-template-columns:repeat(2,1fr);justify-content:stretch}.live>div{align-items:center}}
-/* wheel */
-#wheel{background:radial-gradient(60% 60% at 30% 50%,rgba(215,25,32,.25),transparent 70%),radial-gradient(40% 50% at 80% 20%,rgba(242,179,61,.12),transparent 70%)}
-.whl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.wl .kick{color:var(--gold2);font-weight:800}
-.wl .ttl{display:block;margin:6px 0 12px}
-.wl p{color:#d6cfc5;font-size:1.08rem;line-height:1.9}.wl .gold{color:var(--gold2);font-weight:900}
-.wstat{margin:16px 0;padding:12px 16px;border-radius:14px;border:1px dashed var(--gold);background:rgba(242,179,61,.08);font-weight:800}
-.wstat.won{border-color:var(--line2);background:var(--char3);color:#d6cfc5}
-.wrules{margin:0;padding-inline-start:20px;color:var(--mute);font-size:.92rem;line-height:1.9}
-.wr{display:flex;flex-direction:column;align-items:center;gap:18px}
-.wbox{box-sizing:border-box;position:relative;width:min(440px,86vw);aspect-ratio:1;border-radius:50%;padding:14px;background:radial-gradient(circle,#ffd27a,#b77a12 70%,#6b4306);box-shadow:0 0 0 4px #2a1a05,0 0 60px rgba(242,179,61,.45),0 30px 60px -20px #000}
-.wbox::after{content:"";position:absolute;inset:4px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#fff6 0 2deg,transparent 2deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 71%,transparent 72%);mask:radial-gradient(circle,transparent 66%,#000 67%,#000 71%,transparent 72%);pointer-events:none}
-.wbox svg{width:100%;height:100%;display:block;border-radius:50%;transition:transform 5.5s cubic-bezier(.12,.6,.08,1)}
-.wptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:44px solid var(--red);filter:drop-shadow(0 4px 6px #000);z-index:3}
-.wptr::after{content:"";position:absolute;top:-44px;left:-14px;width:28px;height:14px}
-.wgo{position:absolute;inset:0;margin:auto;width:27%;height:27%;border-radius:50%;border:4px solid #fff3;background:radial-gradient(circle at 35% 30%,#ffe7a3,#f2b33d 55%,#b77a12);color:#1a1205;font-family:Lalezar;font-size:clamp(1.1rem,3.4vw,1.6rem);line-height:1.05;cursor:pointer;box-shadow:0 8px 24px #000a,inset 0 -6px 12px #0003;z-index:2;transition:transform .2s}
-.wgo:hover{transform:scale(1.05)}.wgo:disabled{filter:grayscale(.6);cursor:default;transform:none}
-.wres{min-height:60px;text-align:center;font-weight:800;font-size:1.1rem}
-.wres .big{font-family:Lalezar;font-weight:400;font-size:2rem;color:var(--gold2);display:block}
-.wres .code{display:inline-block;margin:8px 0;padding:6px 16px;border:2px dashed var(--gold);border-radius:12px;font-family:Bebas,monospace;font-size:1.6rem;letter-spacing:2px;direction:ltr}
-@media(max-width:900px){.whl{grid-template-columns:minmax(0,1fr)}.wr{order:-1}}
+/* لعبة مين هيعزم */
+#wheel{background:radial-gradient(60% 60% at 50% 60%,rgba(215,25,32,.28),transparent 70%)}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -474,7 +455,7 @@ footer .cr img{height:40px;border-radius:6px}
 
 <header class="hdr" id="hdr"><div class="wrap">
  <a class="brand" href="#top" aria-label="عمو لطفي"><img src="assets/logo.png" alt="لوجو عمو لطفي" width="46" height="46"><b>عمو لطفي</b></a>
- <nav class="nav" aria-label="الأقسام"><a href="#cats-idx">الأقسام</a><a href="#budget">على قد جيبك</a><a href="#wheel">عجلة الحظ</a><a href="#menu">المنيو</a><a href="#menu-img">صورة المنيو</a><a href="#offers">العروض</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
+ <nav class="nav" aria-label="الأقسام"><a href="#cats-idx">الأقسام</a><a href="#budget">على قد جيبك</a><a href="#wheel">مين هيعزم؟</a><a href="#menu">المنيو</a><a href="#menu-img">صورة المنيو</a><a href="#offers">العروض</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
  <div class="hsoc">
   <a class="sbtn" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
   <a class="sbtn" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a>
@@ -486,7 +467,7 @@ footer .cr img{height:40px;border-radius:6px}
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-dclose></div><div class="pnl">
  <div class="top"><a class="brand" href="#top" data-dclose><img src="assets/logo.png" alt="" width="46" height="46"><b>عمو لطفي</b></a><button class="xbtn" data-dclose aria-label="إغلاق"><svg class="ico"><use href="#i-x"/></svg></button></div>
- <nav><a href="#cats-idx" data-dclose>الأقسام</a><a href="#budget" data-dclose>على قد جيبك</a><a href="#wheel" data-dclose>عجلة الحظ 🎁</a><a href="#new" data-dclose>الجديد</a><a href="#menu" data-dclose>المنيو</a><a href="#menu-img" data-dclose>صورة المنيو</a><a href="#offers" data-dclose>العروض</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#gallery" data-dclose>من مطبخنا</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
+ <nav><a href="#cats-idx" data-dclose>الأقسام</a><a href="#budget" data-dclose>على قد جيبك</a><a href="#wheel" data-dclose>مين هيعزم؟ 😂</a><a href="#new" data-dclose>الجديد</a><a href="#menu" data-dclose>المنيو</a><a href="#menu-img" data-dclose>صورة المنيو</a><a href="#offers" data-dclose>العروض</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#gallery" data-dclose>من مطبخنا</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
  <button class="btn btn-red full" data-order data-dclose><svg class="ico"><use href="#i-cart"/></svg>اطلب الآن</button>
  <div class="soc">
   <a href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg class="ico"><use href="#i-fb"/></svg>Facebook</a>
@@ -549,25 +530,7 @@ footer .cr img{height:40px;border-radius:6px}
  </div>
 </div></section>
 
-<section id="wheel"><div class="wrap">
- <div class="whl">
-  <div class="wl rv">
-   <span class="kick">لفة كل يوم… ببلاش</span>
-   <h2 class="ttl">عجلة <em>الحظ</em></h2>
-   <p>كل شهرين في <b>جايزة كبيرة واحدة</b>: <span class="gold" id="wPrize"></span>. هي لواحد بس، فلو جه دورك متضيعهاش… لف كل يوم، يمكن المرة دي تبقى من نصيبك.</p>
-   <div class="wstat" id="wStat">بنشوف الجايزة لسه موجودة ولا لأ…</div>
-   <ul class="wrules">
-    <li>لفة واحدة كل يوم لكل موبايل.</li>
-    <li>جايزة كبيرة واحدة بس كل شهرين، وباقي العجلة "حظ أوفر".</li>
-    <li>اللي يكسب ياخد كود يبعته على واتساب ويستلم جايزته من المحل.</li>
-   </ul>
-  </div>
-  <div class="wr rv">
-   <div class="wbox"><div class="wptr"></div><svg id="wSvg" viewBox="-210 -210 420 420" aria-hidden="true"></svg><button class="wgo" id="wGo">لِف<br>دلوقتي</button></div>
-   <div class="wres" id="wRes" aria-live="polite"></div>
-  </div>
- </div>
-</div></section>
+<section id="wheel"><div class="wrap" id="azm"></div></section>
 
 <section id="new"><div class="wrap">
  <div class="sh rv"><div><span class="ttl">الجديد <em>عندنا</em></span><p>أصناف نزلت جديد لازم تجربها</p></div><a class="more" href="#menu">المنيو كامل <svg class="ico"><use href="#i-arrow"/></svg></a></div>
@@ -694,6 +657,7 @@ footer .cr img{height:40px;border-radius:6px}
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="assets/azm.js"></script>
 <script src="assets/menu-data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -877,7 +841,7 @@ function drawBud(){
 }
 $('bchips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){bud=+b.dataset.b;alt=0;drawBud()}});
 drawBud();
-// ===== live counters + wheel =====
+// ===== live counters =====
 const CNT='https://abacus.jasoncameron.dev',NS='amo-lotfy-15mayo';
 const cairoDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date()).replace(/-/g,'');
 const cGet=k=>fetch(`${CNT}/get/${NS}/${k}`).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0);
@@ -893,36 +857,8 @@ function countUp(el,to){const t0=performance.now(),d=1200;const f=t=>{const p=Ma
  $('live').hidden=false;countUp($('stV'),v);countUp($('stO'),o);countUp($('stVd'),vd);countUp($('stOd'),od);
 }catch(e){}})();
 function countOrder(){const d=cairoDay();try{cHit('orders',{keepalive:true}).catch(()=>{});cHit('o-'+d,{keepalive:true}).catch(()=>{})}catch(e){}}
-// wheel
-const PRIZE='وجبة مجانية',WSTART=Date.UTC(2026,11,22),WLEN=61*864e5,WODDS=150;
-const SEG=[['🎁',PRIZE,1],['😅','حظ أوفر'],['🔥','قرّبت جداً'],['🔁','لف بكرة'],['😅','حظ أوفر'],['🔥','قرّبت جداً'],['🔁','لف بكرة'],['😅','حظ أوفر']];
-const period=()=>Math.max(0,Math.floor((Date.now()-WSTART)/WLEN)),pEnd=p=>new Date(WSTART+(p+1)*WLEN);
-const dstr=d=>d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:'Africa/Cairo'});
-$('wPrize').textContent=PRIZE+' من عمو لطفي';
-{let h='';const n=SEG.length,a=2*Math.PI/n,R=200;
- SEG.forEach(([ic,t,win],i)=>{const a0=i*a-a/2-Math.PI/2,a1=a0+a;
-  h+=`<path d="M0 0L${(R*Math.cos(a0)).toFixed(1)} ${(R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 0 1 ${(R*Math.cos(a1)).toFixed(1)} ${(R*Math.sin(a1)).toFixed(1)}Z" fill="${win?'url(#wg)':i%2?'#151515':'#b3121a'}" stroke="#f2b33d" stroke-width="2"/>`;
-  const deg=i*360/n;h+=`<g transform="rotate(${deg})"><text y="-150" text-anchor="middle" font-size="30">${ic}</text><text y="-112" text-anchor="middle" font-family="Lalezar,Tajawal" font-size="${win?22:20}" fill="${win?'#1a1205':'#fff'}">${t}</text></g>`});
- $('wSvg').innerHTML=`<defs><radialGradient id="wg"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#f2b33d"/></radialGradient></defs>`+h+'<circle r="200" fill="none" stroke="#6b4306" stroke-width="6"/>';}
-let wRot=0,wTaken=false;
-function wStatus(){const p=period();
- return cGet('prize-'+p).then(v=>{wTaken=v>0;const el=$('wStat');el.classList.toggle('won',wTaken);
-  el.innerHTML=wTaken?`جايزة الشهرين دول اتكسبت خلاص 🎉 الجولة الجاية بتبدأ ${dstr(pEnd(p))}… والعجلة شغالة لحد ساعتها.`:`🔥 جايزة الشهرين دول <b>لسه محدش كسبها</b>… الجولة بتخلص ${dstr(pEnd(p))}.`}).catch(()=>{$('wStat').textContent='لفة واحدة كل يوم… جرب حظك.'})}
-wStatus();
-function wShow(){const d=cairoDay(),last=localStorage.getItem('al_spin'),won=localStorage.getItem('al_win');
- if(won){const [code]=won.split('|');$('wRes').innerHTML=`<span class="big">🎉 مبروك! كسبت ${PRIZE}</span>ابعت الكود ده على واتساب واستلم جايزتك:<br><span class="code">${code}</span><br><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent('🎉 كسبت جايزة عجلة الحظ من موقع عمو لطفي ('+PRIZE+')\nالكود: '+code)}">ابعت الكود على واتساب</a>`}
- if(last===d){$('wGo').disabled=true;if(!won)$('wRes').innerHTML=localStorage.getItem('al_spin_r')||'استخدمت لفة النهارده… استنانا بكرة 👋'}}
-wShow();
-$('wGo').onclick=async()=>{const d=cairoDay();if(localStorage.getItem('al_spin')===d)return;
- $('wGo').disabled=true;localStorage.setItem('al_spin',d);$('wRes').textContent='بتلف…';
- let win=false;const p=period();
- if(!wTaken&&Math.random()<1/WODDS){try{win=(await cHit('prize-'+p))===1}catch(e){}}
- const n=SEG.length,lose=[1,2,3,4,5,6,7],i=win?0:lose[Math.floor(Math.random()*lose.length)];
- const target=-(i*360/n)+(Math.random()*24-12);wRot=wRot-((wRot%360)+360)%360+360*6+((target%360)+360)%360;
- $('wSvg').style.transform=`rotate(${wRot}deg)`;
- setTimeout(()=>{if(win){const code='AL'+(p+1)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem('al_win',code+'|'+p);wShow();wStatus()}
-  else{const msg={'حظ أوفر':'حظ أوفر المرة الجاية… تعالى لف بكرة','قرّبت جداً':'قرّبت جداً! جرب تاني بكرة','لف بكرة':'مش النهارده… لف بكرة تاني'}[SEG[i][1]];
-   const h=`<span class="big">${SEG[i][0]}</span>${msg}`;localStorage.setItem('al_spin_r',h);$('wRes').innerHTML=h}},5700)};
+// لعبة مين هيعزم
+AZM($('azm'));
 // ===== search & tabs =====
 function filter(q){q=q.trim().toLowerCase();let any=false;
  document.querySelectorAll('.cat').forEach(c=>{let hit=0;c.querySelectorAll('.it').forEach(r=>{const ok=!q||r.dataset.s.includes(q);r.style.display=ok?'':'none';if(ok)hit++});c.style.display=hit?'':'none';if(hit)any=true});
