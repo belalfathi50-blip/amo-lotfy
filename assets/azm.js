@@ -65,44 +65,31 @@ window.AZM=(root,{base='',menu='#menu',splash=false}={})=>{
  q('.az-f').onsubmit=e=>{e.preventDefault();if(busy)return;add(inp.value);inp.value='';inp.focus()};
  root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(busy)return;mode=b.dataset.m;put('azm_mode',mode);ui()});
  // صوت
- let ac;const beep=(f,d,v,t='triangle')=>{if(!ac||!on)return;try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}};
- const win=()=>{if(!on)return;[[294,370,440],[294,370,440],[392,494,587],[587,740,880,1175]].forEach((c,i)=>setTimeout(()=>c.forEach(f=>{beep(f,i===3?1.6:.22,.10,'sawtooth');beep(f/2,i===3?1.6:.22,.08)}),[0,150,300,520][i]))},buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
- // موسيقى أصلية متولّدة في المتصفح: طبقة هادية وطبقة بتشتد مع اللف
- const mu=q('.az-mu');let on=get('azm_mute',0)!==1,M=null,seen=true;
- async function compose(hot){const B=.5,L=16,R=24000,o=new OfflineAudioContext(2,R*(L+1),R),nz=o.createBuffer(1,R,R),nd=nz.getChannelData(0);for(let i=0;i<R;i++)nd[i]=Math.random()*2-1;
-  const mf=n=>440*2**((n-69)/12),out=o.createDynamicsCompressor();out.connect(o.destination);
-  const nt=(n,t,d,v,type,cut,at=.01,pan=0)=>{const s=o.createOscillator(),g=o.createGain(),f=o.createBiquadFilter(),p=o.createStereoPanner();s.type=type;s.frequency.value=mf(n);s.detune.value=pan*14;f.type='lowpass';f.frequency.setValueAtTime(cut,t);f.frequency.exponentialRampToValueAtTime(Math.max(120,cut*.4),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,t+Math.max(at,d*.55));g.gain.linearRampToValueAtTime(0,t+d);p.pan.value=pan;s.connect(f).connect(g).connect(p).connect(out);s.start(t);s.stop(t+d+.02)};
-  const hit=(t,v,f0=95,f1=38,d=.5)=>{const s=o.createOscillator(),g=o.createGain();s.frequency.setValueAtTime(f0,t);s.frequency.exponentialRampToValueAtTime(f1,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(g).connect(out);s.start(t);s.stop(t+d)};
-  const ns=(t,v,d,fr,q_=1,type='bandpass')=>{const s=o.createBufferSource(),f=o.createBiquadFilter(),g=o.createGain();s.buffer=nz;f.type=type;f.frequency.value=fr;f.Q.value=q_;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(out);s.start(t,Math.random()*.4);s.stop(t+d)};
-  const CH=[[38,62,65,69],[34,62,65,70],[31,62,67,70],[33,61,64,69]]; // Dm Bb Gm A
-  for(let k=0;k<4;k++){const c=CH[k],t=k*4;
-   if(!hot){for(const p of[-.6,.6]){c.slice(1).forEach(n=>nt(n,t,4.05,.045,'sawtooth',900,.5,p));nt(c[0],t,4.05,.12,'sawtooth',260,.2,p*.3)}
-    for(let b=0;b<8;b++){ns(t+b*B,.16,.035,b%2?2600:3400,9);if(b%4===0){hit(t+b*B,.5);hit(t+b*B+.24,.3)}}
-    [0,3,6,8,11,14].forEach((x,i)=>nt(c[1+i%3]+12,t+x*.25,.3,.09,'triangle',2600,.005,i%2?.4:-.4))}
-   else{for(let x=0;x<32;x++){const n=c[1+[0,1,2,1][x%4]]+(x%8>5?12:0);nt(n,t+x*.125,.13,x%4?.10:.16,'sawtooth',2400,.004,x%2?.35:-.35);if(x%2)ns(t+x*.125,.07,.04,7000,1,'highpass')}
-    for(let b=0;b<8;b++){hit(t+b*B,.65,120,42,.35);nt(c[0],t+b*B,.24,.2,'sawtooth',420,.005);if(b%2)ns(t+b*B,.3,.16,1800,.7)}
-    for(const p of[-.4,.4])c.slice(1).forEach(n=>nt(n-12,t,.7,.09,'sawtooth',2200,.02,p));
-    for(let x=0;x<8;x++)ns(t+3+x*.125,.05+x*.035,.1,2200,.8)}}
-  const b=await o.startRendering(),z=new AudioBuffer({numberOfChannels:2,length:R*L,sampleRate:R}); // ذيل النغمات بيتلف على أول اللوب
-  for(const c of[0,1]){const a=b.getChannelData(c),d=a.slice(0,R*L);for(let i=0;i<R;i++)d[i]+=a[R*L+i];z.copyToChannel(d,c)}return z}
- function music(){if(M||!on)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}const me=M={};prep();const play=(bf,m,v,t,o)=>{const x=ac.createBufferSource(),g=ac.createGain();x.buffer=bf;x.loop=true;g.gain.value=v;x.connect(g).connect(m);x.start(t,o);return g};
-  P[0].then(b=>{const m=ac.createGain();m.gain.value=0;m.connect(ac.destination);const t0=ac.currentTime+.05;me.g=[play(b,m,1,t0,0)];me.m=m;level();return P[1].then(h=>{const t=ac.currentTime+.05;me.g[1]=play(h,m,busy?1:0,t,((t-t0)%16+16)%16)})}).catch(()=>{M=null})}
- let P;function prep(){if(P||!window.OfflineAudioContext)return P??=[Promise.reject(),0];const a=compose(0);P=[a,a.then(()=>compose(1))];P[1].catch(()=>{})}
+ const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
+ // أصوات مسجّلة من Mixkit (Sound Effects Free License: مسموح في الألعاب والمواقع)
+ const mu=q('.az-mu');let on=get('azm_mute',0)!==1,M=null,ac,seen=true;
+const N=['bed','spin','win','tick','safe'],VOL={bed:.9,spin:.8,win:.8,tick:.3,safe:.5};let raw,B={},hot=null,lastTick=0;
+ const prep=()=>raw??=N.map(n=>fetch(`${base}azm/snd/${n}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(()=>null));
+ function play(n,to,t=0){if(!B[n])return;const x=ac.createBufferSource(),g=ac.createGain();x.buffer=B[n];g.gain.value=t?0:VOL[n];if(n==='bed'||n==='spin'){x.loop=true;x.loopStart=.25;x.loopEnd=.25+(n==='bed'?19.2:28)}x.connect(g).connect(to);x.start(0,x.loop?.25:0);if(t)ramp(g.gain,VOL[n],t);return{x,g}}
+ // بتتنادى جوه لمسة المستخدم عشان الآيفون يسمح بالصوت، وبتصحّيه لو اتقطع بمكالمة
+ function music(){if(!on)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){return}if(M)return;
+  const mk=()=>{const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);return g};M={m:mk(),fx:mk()};level();
+  prep().forEach((r,i)=>r.then(b=>b&&new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{if(!b)return;B[N[i]]=b;if(i===0)M.bed=play('bed',M.m,.4);if(i===1&&busy)heat(1)}).catch(()=>{}))}
  const ramp=(p,v,d)=>{p.cancelScheduledValues(ac.currentTime);p.setTargetAtTime(v,ac.currentTime,d)};
- function level(){mu.textContent=on?'🔊':'🔇';mu.setAttribute('aria-label',on?'اقفل الموسيقى':'شغّل الموسيقى');if(M?.m)ramp(M.m.gain,on&&seen&&!document.hidden?(ov.classList.contains('on')?.16:.42):0,.15)}
- const heat=h=>{if(M?.g){if(M.g[1])ramp(M.g[1].gain,h?1:0,h?.12:.35);ramp(M.g[0].gain,h?.7:1,.2)}};
+ function level(){mu.textContent=on?'🔊':'🔇';mu.setAttribute('aria-label',on?'اقفل الصوت':'شغّل الصوت');if(!M)return;const v=on&&seen&&!document.hidden;ramp(M.m.gain,v?(ov.classList.contains('on')?.35:1):0,.15);ramp(M.fx.gain,v?1:0,.03)}
+ const fx=n=>{if(M&&on)play(n,M.fx)},tick=()=>{const n=performance.now();if(n-lastTick>85){lastTick=n;fx('tick')}};
+ function heat(h){if(!M)return;if(h&&!hot)hot=play('spin',M.m,.06);else if(!h&&hot){const o=hot;hot=null;ramp(o.g.gain,0,.12);o.x.stop(ac.currentTime+1)}if(M.bed)ramp(M.bed.g.gain,h?0:VOL.bed,h?.1:.8)}
  mu.onclick=e=>{e.stopPropagation();on=!on;put('azm_mute',on?0:1);music();level()};
- root.addEventListener('pointerdown',e=>{if(!e.target.closest('.az-mu'))music()});root.addEventListener('keydown',music);document.addEventListener('visibilitychange',level);
+ root.addEventListener('pointerdown',e=>{if(!e.target.closest('.az-mu'))music()});root.addEventListener('click',e=>{if(!e.target.closest('.az-mu'))music()});root.addEventListener('keydown',music);document.addEventListener('visibilitychange',level);
  new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&on)prep();level()}).observe(root);
  if(splash){const sp=el('div',{className:'az-o on az-sp'},el('div',{},el('img',{src:base+'assets/logo.png',alt:'عمو لطفي'}),el('strong',{},'مين هيعزم؟'),el('p',{},'اللي العجلة تقف عليه… يدفع 😈'),el('button',{type:'button',className:'btn btn-red',onclick(){music();sp.remove();document.documentElement.style.overflow=''}},'🎮 يلا نلعب')));document.body.append(sp);document.documentElement.style.overflow='hidden'}
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
  function spin(l,i,ms,turns){return new Promise(res=>{const n=l.length,seg=360/n,from=rot,off=(rnd(1000)/1000-.5)*seg*.76,to=from-((from%360)+360)%360+360*turns+(((-i*seg+off)%360)+360)%360;let last=Math.floor((from+seg/2)/seg),t0;if(calm)ms=400;
-  live.classList.add('run');const st=t=>{t0??=t;const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,4);rot=from+(to-from)*e;spinTo(rot);const k=Math.floor((rot+seg/2)/seg);if(k!==last){last=k;live.textContent=l[(((-k)%n)+n)%n];beep(1500,.03,.07,'square');ptr.style.transform='rotate(-16deg)';if(p>.6)buzz(8)}else ptr.style.transform=`rotate(${-Math.max(0,16-((t-t0)%60))*.4}deg)`;if(p<1)requestAnimationFrame(st);else{ptr.style.transform='';live.classList.remove('run');res()}};requestAnimationFrame(st)})}
+  live.classList.add('run');const st=t=>{t0??=t;const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,4);rot=from+(to-from)*e;spinTo(rot);const k=Math.floor((rot+seg/2)/seg);if(k!==last){last=k;live.textContent=l[(((-k)%n)+n)%n];tick();ptr.style.transform='rotate(-16deg)';if(p>.6)buzz(8)}else ptr.style.transform=`rotate(${-Math.max(0,16-((t-t0)%60))*.4}deg)`;if(p<1)requestAnimationFrame(st);else{ptr.style.transform='';live.classList.remove('run');res()}};requestAnimationFrame(st)})}
  go.onclick=async()=>{if(busy)return;if(names.length===1){live.textContent='محتاجين اتنين على الأقل 😄';inp.focus();return}
-  try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
   busy=true;go.disabled=true;music();heat(1);inp.blur();q('.az-w').scrollIntoView({block:'center',behavior:'smooth'});let l=[...list()],who;live.textContent=mode==='last'?'مين هينجو؟ 😬':'العجلة بتفكّر… 🤔';draw(l);
   if(mode==='one'){const i=rnd(l.length);await spin(l,i,5200,6);who=l[i]}
-  else{while(l.length>1){const i=rnd(l.length);await spin(l,i,l.length===2?4200:2300,l.length===2?5:3);const s=l[i];live.textContent=`${s} ${SAFE[rnd(SAFE.length)]}`;beep(880,.2,.15);buzz(40);await wait(1000);l=l.filter((_,k)=>k!==i);rot=0;spinTo(0);draw(l)}who=l[0]}
+  else{while(l.length>1){const i=rnd(l.length);await spin(l,i,l.length===2?4200:2300,l.length===2?5:3);const s=l[i];live.textContent=`${s} ${SAFE[rnd(SAFE.length)]}`;fx('safe');buzz(40);await wait(1000);l=l.filter((_,k)=>k!==i);rot=0;spinTo(0);draw(l)}who=l[0]}
   if(names.length){const s=get('azm_score',{});s[who]=(s[who]||0)+1;put('azm_score',s)}
   try{fetch('https://abacus.jasoncameron.dev/hit/amo-lotfy-15mayo/azm').catch(()=>{})}catch(e){}
   live.textContent=`العزومة على ${who} 🎉`;ui();heat(0);await wait(500);busy=false;go.disabled=false;show(who,SAY[rnd(SAY.length)])};
@@ -115,7 +102,7 @@ window.AZM=(root,{base='',menu='#menu',splash=false}={})=>{
    ov.replaceChildren(el('div',{},el('small',{},'دوس مطوّل على الصورة واحفظها، ونزّلها استوري'),el('img',{src:URL.createObjectURL(bl),alt:`العزومة على ${who}`}),b('رجوع','btn-line',close)))});
   const wa=el('a',{className:'btn btn-wa',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent(`🎉 العزومة على ${who}! ${say}\nالعبوها انتوا كمان: ${link()}\n${TAG}`)},'ابعتها للشلة');
   ov.replaceChildren(el('div',{},el('small',{},'العزومة على'),el('strong',{},who),el('p',{},say),sh,wa,el('div',{className:'az-r'},b('🔁 لف تاني','btn-line',()=>{close();go.click()}),el('a',{className:'btn btn-gold',href:menu,onclick:close},'🥪 اطلبوا دلوقتي')),b('قفل','btn-line',close)));
-  ov.classList.add('on');document.documentElement.style.overflow='hidden';level();win();buzz([80,50,160]);confetti();sh.focus({preventScroll:true})}
+  ov.classList.add('on');document.documentElement.style.overflow='hidden';level();fx('win');buzz([80,50,160]);confetti();sh.focus({preventScroll:true})}
  const img=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=base+s});
  async function story(who,say){try{const W=1080,H=1920,c=el('canvas',{width:W,height:H}),x=c.getContext('2d');const[bg,lg]=await Promise.all([img('assets/img/gal-sand.webp'),img('assets/logo.png'),document.fonts.load('80px Lalezar','ع'),document.fonts.load('800 50px Tajawal','ع')]);
   x.fillStyle='#0a0a0a';x.fillRect(0,0,W,H);if(bg){const k=Math.max(W/bg.width,900/bg.height);x.drawImage(bg,(W-bg.width*k)/2,H-900,bg.width*k,bg.height*k)}let g=x.createLinearGradient(0,H-900,0,H);g.addColorStop(0,'#0a0a0a');g.addColorStop(.45,'rgba(10,10,10,.45)');g.addColorStop(1,'rgba(10,10,10,.93)');x.fillStyle=g;x.fillRect(0,H-900,W,900);
@@ -124,7 +111,7 @@ window.AZM=(root,{base='',menu='#menu',splash=false}={})=>{
   if(lg)x.drawImage(lg,W/2-130,180,260,260*lg.height/lg.width);T('مين هيعزم؟',530,96,'#fff',900);T('العزومة على',720,84,'#d6cfc5',900);x.shadowColor='rgba(242,179,61,.6)';x.shadowBlur=50;T(who,910,300,'#ffd27a',960);x.shadowBlur=0;T(say,1120,78,'#fff',940);
   x.fillStyle='#d71920';x.beginPath();x.roundRect(170,1430,740,120,60);x.fill();T('عمو لطفي • مدينة 15 مايو',1494,62,'#fff',680);T(TAG,1612,64,'#ffd27a',800);x.direction='ltr';x.font='700 33px Tajawal,sans-serif';x.fillStyle='#fff';x.fillText(URL_.slice(8,-1),W/2,1690);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}catch(e){return null}}
- draw(list());ui();level();AZM.compose=compose;AZM.dbg=()=>({state:ac?.state,gains:M?.g?.map(g=>+g.gain.value.toFixed(2)),vol:M?.m&&+M.m.gain.value.toFixed(2)});document.fonts?.ready.then(()=>{if(!busy)draw(cur)});
+ draw(list());ui();level();AZM.dbg=()=>({state:ac?.state,vol:M&&+M.m.gain.value.toFixed(2),bed:M?.bed&&+M.bed.g.gain.value.toFixed(2),spin:hot&&+hot.g.gain.value.toFixed(2),have:Object.keys(B).join()});document.fonts?.ready.then(()=>{if(!busy)draw(cur)});
  AZM.story=story;
 };
 })();
