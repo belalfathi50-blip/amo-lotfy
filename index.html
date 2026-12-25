@@ -274,7 +274,15 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 footer .fs{display:flex;gap:6px}
 footer .cr{display:flex;align-items:center;gap:8px;font-size:.85rem}
-footer .cr img{height:40px;border-radius:6px}
+footer .cr img{height:60px;width:auto}
+/* لوجو العالمية المتحرك: ظاهر طول الزيارة جنب "اطلب الآن" */
+.agy{flex:none;display:block;width:clamp(74px,24vw,108px)}.agy img{width:100%;height:auto;display:block}
+@media(max-width:980px){.hdr .agy{margin-inline-start:auto}.hdr .order-top{margin-inline-start:0!important}}
+@media(max-width:480px){.hdr .wrap{gap:9px}.hdr .brand b{display:none}}
+@media(max-width:350px){.hdr .wrap{gap:6px;width:calc(100% - 20px)}.hdr .btn{padding:0 .7em}}
+@media(min-width:981px) and (max-width:1420px){.hdr .hsoc{display:none}.hdr .nav a{padding:8px 9px;white-space:nowrap}.hdr .wrap{gap:12px}}
+@media(min-width:981px) and (max-width:1140px){.hdr .brand b{display:none}.hdr .nav a{padding:8px 6px;font-size:.92rem}}
+
 /* cart */
 .cbar{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:18px;padding:0 18px;height:62px;font-weight:800;font-size:1.05rem;box-shadow:0 18px 40px -12px rgba(215,25,32,.65),0 8px 24px rgba(0,0,0,.5);transform:translateY(160%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
 .cbar.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
@@ -415,7 +423,8 @@ footer .cr img{height:40px;border-radius:6px}
 .closing .ttl em{color:var(--gold)}
 .closing p{color:var(--mute);font-weight:700;margin:12px 0 22px}
 /* live stats: مخفية، بتظهر لصاحب المحل بس */
-.live[hidden]{display:none}.hlogo{-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.live{margin:0 0 26px!important;color:#fff}.live[hidden]{display:none}#copy{padding:10px 0;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.hlogo{-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .live{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:10px;margin-top:18px}
 .live>div{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;align-items:flex-start;min-width:92px}
 .live b{font-family:Bebas,Tajawal;font-size:1.7rem;line-height:1;color:var(--gold2);font-weight:400;letter-spacing:.5px}
@@ -424,6 +433,19 @@ footer .cr img{height:40px;border-radius:6px}
 .live>div:first-child{position:relative}.live>div:first-child::before{content:"";position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;background:#3ddc7a;box-shadow:0 0 0 0 rgba(61,220,122,.7);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,122,0)}100%{box-shadow:0 0 0 0 rgba(61,220,122,0)}}
 @media(max-width:900px){.live{grid-template-columns:repeat(2,1fr);justify-content:stretch}.live>div{align-items:center}}
+/* مسابقة خبّط على عمو لطفي */
+.hlogo.kn{cursor:pointer;margin-bottom:46px}.hlogo.hit img{animation:khit .32s}
+@keyframes khit{20%{transform:scale(.93) rotate(-4deg)}55%{transform:scale(1.05) rotate(3deg)}}
+.ksay{position:absolute;z-index:3;bottom:6%;left:50%;transform:translate(-50%,10px) scale(.8);opacity:0;background:#fff;color:#111;font-weight:900;font-size:1.05rem;padding:8px 16px;border-radius:16px;white-space:nowrap;transition:.2s var(--ease);pointer-events:none;box-shadow:0 10px 30px #000a}
+.ksay.on{opacity:1;transform:translate(-50%,0)}
+.khint{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);white-space:nowrap;min-height:44px;padding:0 16px;font-weight:800;color:var(--gold2)}.khint[hidden]{display:none}
+.spk{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 2px #ff7a1a;pointer-events:none;animation:spk .65s ease-out forwards}
+@keyframes spk{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.kin{width:100%;min-width:0;min-height:52px;border-radius:14px;border:1.5px solid var(--line2);background:var(--black);color:#fff;font:700 1.15rem Tajawal,sans-serif;padding:0 16px;text-align:center}.kerr{color:#ff8a8a!important;min-height:1.5em}
+#kChk{grid-column:1/-1;display:grid;gap:10px;font-weight:700}#kChk span{display:flex;gap:8px;max-width:420px}#kChk b{font:800 1.05rem Tajawal;color:#fff;letter-spacing:0}
+.kn-s{text-align:center}.kico{font-size:3.4rem;line-height:1.2;margin-top:10px}.kn-s h4{font-family:Lalezar;font-weight:400;font-size:2rem;line-height:1.2}.kn-s p{color:#d6cfc5;font-weight:700;margin:6px auto;max-width:380px}
+.knum{font-family:Bebas,Tajawal;font-size:4.6rem;line-height:1;color:var(--gold2)}.kn-s .ksm{font-size:.82rem;color:var(--mute);margin-top:12px}
+.kpr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}.kpr button{min-height:50px;border-radius:14px;border:1.5px solid var(--line2);font-weight:800;font-size:1.05rem}.kpr button[aria-pressed=true]{background:var(--gold);color:#1a1205}
 /* لعبة مين هيعزم */
 #wheel{background:radial-gradient(60% 60% at 50% 60%,rgba(215,25,32,.28),transparent 70%)}
 /* reveal */
@@ -462,6 +484,7 @@ footer .cr img{height:40px;border-radius:6px}
   <a class="sbtn" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a>
   <a class="sbtn" href="https://wa.me/201123384636" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
  </div>
+ <a class="agy" href="https://belalfathi50-blip.github.io/alalamia/" target="_blank" rel="noopener" title="تصميم العالمية للدعاية والإعلان"><img src="assets/alalamia-logo.svg" alt="العالمية للدعاية والإعلان" width="950" height="420"></a>
  <button class="btn btn-red order-top" data-order>اطلب الآن</button>
  <button class="burger" id="burger" aria-label="القائمة"><svg class="ico"><use href="#i-menu"/></svg></button>
 </div></header>
@@ -480,7 +503,7 @@ footer .cr img{height:40px;border-radius:6px}
 <main id="top">
 <section class="hero">
  <div class="wrap"><div class="hgrid">
-  <div class="hlogo"><img src="assets/img/logo-hero.webp" alt="لوجو عمو لطفي" width="640" height="640" fetchpriority="high"></div>
+  <div class="hlogo"><img src="assets/img/logo-hero.webp" alt="لوجو عمو لطفي" width="640" height="640" fetchpriority="high"><span class="ksay" id="kSay" role="status"></span><button type="button" class="khint" id="kHint" hidden>خبّط على اللوجو 5 مرات 👊</button></div>
   <div class="in">
    <span class="kick">من إيد عمو لطفي… لإيدك على طول</span>
    <h1>عمو <span>لطفي</span></h1>
@@ -498,12 +521,6 @@ footer .cr img{height:40px;border-radius:6px}
     <span class="open"><svg class="ico"><use href="#i-clock"/></svg>فاتح 24 ساعة</span>
     <span><svg class="ico"><use href="#i-bike"/></svg>توصيل 25 ج داخل 15 مايو</span>
     <span><svg class="ico"><use href="#i-pin"/></svg>مجاورة 3 - أمام مستشفى 15 مايو</span>
-   </div>
-   <div class="live" id="live" hidden>
-    <div><b id="stV">0</b><small>زيارة للموقع</small></div>
-    <div><b id="stO">0</b><small>أوردر اتطلب من الموقع</small></div>
-    <div class="td"><b id="stVd">0</b><small>زيارة النهارده</small></div>
-    <div class="td"><b id="stOd">0</b><small>أوردر النهارده</small></div>
    </div>
   </div>
  </div></div>
@@ -632,15 +649,26 @@ footer .cr img{height:40px;border-radius:6px}
 </div></section>
 </main>
 
-<footer><div class="wrap">
+<footer>
+<div class="wrap" style="display:block">
+   <div class="live" id="live" hidden>
+    <div><b id="stV">0</b><small>زيارة للموقع</small></div>
+    <div><b id="stO">0</b><small>أوردر اتطلب من الموقع</small></div>
+    <div class="td"><b id="stVd">0</b><small>زيارة النهارده</small></div>
+    <div class="td"><b id="stOd">0</b><small>أوردر النهارده</small></div>
+    <div><b id="stK">0</b><small>لعبوا المسابقة</small></div>
+    <form id="kChk"><label for="kChkN">اتأكد من الكسبان: اكتب الرقم اللي الرسالة جاية منه</label><span><input id="kChkN" class="kin" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"><button class="btn btn-gold">اتأكد</button></span><b id="kChkR" role="status"></b><button type="button" class="btn btn-line" id="kGive" hidden>سلّمت الهدية</button></form>
+   </div>
+</div>
+<div class="wrap">
  <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="46" height="46" loading="lazy"><b>عمو لطفي</b></a>
- <div>© <span id="yr"></span> عمو لطفي — 15 مايو</div>
+ <div id="copy">© <span id="yr"></span> عمو لطفي — 15 مايو</div>
  <div class="fs">
   <a class="sbtn" href="https://www.facebook.com/share/1DpjKmsjQU/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
   <a class="sbtn" href="https://www.tiktok.com/@3mo_lotfy" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a>
   <a class="sbtn" href="https://wa.me/201123384636" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
  </div>
- <div class="cr"><span>تصميم</span><img src="assets/alalamia.png" alt="العالمية للدعاية والإعلان" loading="lazy"></div>
+ <div class="cr"><span>تصميم</span><a href="https://belalfathi50-blip.github.io/alalamia/" target="_blank" rel="noopener" title="تصميم العالمية للدعاية والإعلان"><img src="assets/alalamia-logo.svg" alt="العالمية للدعاية والإعلان" width="950" height="420" loading="lazy"></a></div>
 </div></footer>
 
 <button class="cbar" id="cbar" aria-label="عرض السلة"><span class="c" id="cbN">0</span><span>عرض السلة</span><span class="t" id="cbT">0 ج</span><svg class="ico"><use href="#i-arrow"/></svg></button>
@@ -655,6 +683,11 @@ footer .cr img{height:40px;border-radius:6px}
  <button class="btn btn-red full" id="instGo"><svg class="ico"><use href="#i-dl"/></svg>تثبيت التطبيق</button>
  <div class="isteps" id="isteps2"></div>
  <button class="later" id="instLater">مش دلوقتي</button>
+</div></div>
+<div class="ov" id="kOv"><div class="bg" data-close></div><div class="sheet kn-s" role="dialog" aria-label="مسابقة خبّط على عمو لطفي">
+ <div class="grab"></div>
+ <button class="xbtn" data-close aria-label="إغلاق" style="position:absolute;top:16px;left:16px"><svg class="ico"><use href="#i-x"/></svg></button>
+ <div id="kBody"></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -849,22 +882,80 @@ const cGet=k=>fetch(`${CNT}/get/${NS}/${k}`).then(r=>r.ok?r.json():{value:0}).th
 const cHit=(k,o)=>fetch(`${CNT}/hit/${NS}/${k}`,o).then(r=>r.ok?r.json():Promise.reject()).then(j=>j.value);
 const fmt=n=>Number(n).toLocaleString('en-US');
 function countUp(el,to){const t0=performance.now(),d=1200;const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-// الزيارات بتتعد في الخلفية، والأرقام مخفية: 5 دوسات ورا بعض على اللوجو الكبير (أو #stats في آخر اللينك) تظهرها أو تخفيها
+// الزيارات بتتعد في الخلفية، والأرقام مخفية: 5 دوسات ورا بعض على سطر "© عمو لطفي — 15 مايو" في آخر الصفحة (أو #stats في آخر اللينك) تظهرها أو تخفيها
 const visited=(async()=>{try{
  const day=cairoDay(),first=!sessionStorage.getItem('al_v');
  if(first){await Promise.all([cHit('visits'),cHit('v-'+day)]);sessionStorage.setItem('al_v','1')}
 }catch(e){}})();
 async function showStats(){try{
  await visited;const day=cairoDay();
- const [v,o,vd,od]=await Promise.all(['visits','orders','v-'+day,'o-'+day].map(cGet));
- $('live').hidden=false;countUp($('stV'),v);countUp($('stO'),o);countUp($('stVd'),vd);countUp($('stOd'),od);
+ const [v,o,vd,od,k]=await Promise.all(['visits','orders','v-'+day,'o-'+day,'knock'].map(cGet));
+ $('live').hidden=false;countUp($('stV'),v);countUp($('stO'),o);countUp($('stVd'),vd);countUp($('stOd'),od);countUp($('stK'),k);
  $('live').scrollIntoView({behavior:'smooth',block:'center'});
 }catch(e){toast('الأرقام مش راضية تحمّل، جرّب تاني كمان شوية')}}
 let taps=0,tapT;
-document.querySelector('.hlogo').addEventListener('click',()=>{clearTimeout(tapT);tapT=setTimeout(()=>taps=0,800);if(++taps<5)return;taps=0;if($('live').hidden)showStats();else $('live').hidden=true});
+$('copy').addEventListener('click',()=>{clearTimeout(tapT);tapT=setTimeout(()=>taps=0,800);if(++taps<5)return;taps=0;if($('live').hidden)showStats();else $('live').hidden=true});
 if(location.hash==='#stats')showStats();
 addEventListener('hashchange',()=>{if(location.hash==='#stats')showStats()});
 function countOrder(){const d=cairoDay();try{cHit('orders',{keepalive:true}).catch(()=>{});cHit('o-'+d,{keepalive:true}).catch(()=>{})}catch(e){}}
+// ===== مسابقة «خبّط على عمو لطفي» =====
+// النتيجة بتتحسب من رقم الموبايل + اليوم، فاللي يمسح المتصفح ويلعب تاني تطلعله نفس النتيجة.
+// والكسبان لازم يبعت من نفس الرقم، وصاحب المحل يتأكد من خانة «اتأكد من الكسبان» في شاشة الأرقام.
+// للتشغيل: حط أول وآخر يوم (بتوقيت القاهرة) زي '2026-12-26' و '2027-01-08'. فاضي = المسابقة مقفولة.
+// للتجربة: ?mosabka=test في آخر اللينك
+const KFROM='',KEND='',KODDS=50,KPRIZE=['كبدة','سجق','كفتة'],KURL='https://belalfathi50-blip.github.io/amo-lotfy/';
+const KTEST=new URLSearchParams(location.search).get('mosabka')==='test';
+const kNum=v=>{let d=String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'').replace(/^(00)?20(?=1)/,'0');return /^01[0125]\d{8}$/.test(d)?d:''};
+const kIn=d=>KFROM&&KEND&&d>=KFROM.replace(/-/g,'')&&d<=KEND.replace(/-/g,'');
+function kWin(phone,day){let h=0x811c9dc5;for(const c of `amo-knock|${day}|${phone}`){h=Math.imul(h^c.charCodeAt(0),16777619)}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);h^=h>>>16;return(h>>>0)%KODDS===0}
+const kDay=n=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date(Date.now()-n*864e5)).replace(/-/g,'');
+const kShow=d=>+d.slice(6)+'/'+ +d.slice(4,6);
+// خانة صاحب المحل: يكتب الرقم اللي الرسالة جاية منه
+$('kChk').onsubmit=e=>{e.preventDefault();const p=kNum($('kChkN').value),o=$('kChkR');$('kGive').hidden=true;
+ if(!p){o.textContent='الرقم مش مظبوط، اكتبه 11 رقم';return}
+ if(!KFROM){o.textContent='المسابقة لسه ما بدأتش';return}
+ let g={};try{g=JSON.parse(localStorage.getItem('al_given'))||{}}catch(e){}
+ if(g[p]){o.textContent='⛔ الرقم ده خد هديته يوم '+kShow(g[p]);return}
+ const w=[0,1,2].map(kDay).find(d=>kIn(d)&&kWin(p,d));
+ o.textContent=w?'✅ كسبان فعلًا، كسب يوم '+kShow(w):'❌ مش كسبان في آخر 48 ساعة';
+ if(w){$('kGive').hidden=false;$('kGive').onclick=()=>{g[p]=kDay(0);try{localStorage.setItem('al_given',JSON.stringify(g))}catch(e){}$('kGive').hidden=true;o.textContent='تمام، اتسجل إن الرقم ده خد هديته'}}};
+if(KTEST||kIn(cairoDay()))(()=>{
+ const box=document.querySelector('.hlogo'),say=$('kSay'),hint=$('kHint'),L=['مين؟ 👀','طب بالراحة على الباب! 😅','الصاج لسه بيسخن… 🔥','خلاص خلاص جاي! 🏃'];
+ const LOSE=['الريحة وصلتلك… بس الساندوتش لأ 😂','عمو لطفي فتح، بصّلك، وقفل تاني 😂','كنت هتكسب… بس الكبدة غيّرت رأيها 😂','الساندوتش كان جاي وحد خطفه في السكة 😂','عمو لطفي بيقولك: وحشتني، تعالى بكرة 😂'];
+ const snd=n=>{try{new Audio('azm/snd/'+n+'.mp3').play().catch(()=>{})}catch(e){}};
+ const until=KEND?new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(KEND)):'(التاريخ يتحدد)';
+ const rules=`<p class="ksm">كل رقم موبايل ليه نتيجة واحدة في اليوم. الهدية ساندوتش كبدة أو سجق أو كفتة مع أي أوردر، مرة واحدة لكل رقم، ولازم الرسالة تيجي من واتساب نفس الرقم خلال 48 ساعة. المسابقة لحد ${until}.</p>`;
+ let n=0,t,demo=0;
+ hint.hidden=false;box.classList.add('kn');
+ function ask(){
+  let old='';try{old=localStorage.getItem('al_kp')||''}catch(e){}
+  $('kBody').innerHTML=`<div class="kico">🚪</div><h4>مين بيخبّط؟</h4><form id="kF"><p><label for="kP">اكتب رقم الواتساب بتاعك، وعمو لطفي يقولك كسبت ولا لأ</label></p><input id="kP" class="kin" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${kNum(old)}"><p class="kerr" id="kE" role="alert"></p><button class="btn btn-red full">افتح الباب</button></form>${rules}`;
+  $('kF').onsubmit=e=>{e.preventDefault();const p=kNum($('kP').value);if(!p){$('kE').textContent='الرقم مش مظبوط. اكتبه 11 رقم ويبدأ بـ 01';return}
+   const day=cairoDay();try{localStorage.setItem('al_kp',p);if(!KTEST&&localStorage.getItem('al_kd')!==day){localStorage.setItem('al_kd',day);cHit('knock',{keepalive:true}).catch(()=>{})}}catch(e){}
+   result(p,KTEST?demo++%2===1:kWin(p,day),day)};
+  openOv('kOv');
+ }
+ function result(p,w,day){
+  $('kBody').innerHTML=`<div class="kico">${w?'🎉':'🚪'}</div><h4>${w?'الباب اتفتح… وكسبت!':'الباب ما اتفتحش!'}</h4>
+  ${w?`<p>ليك ساندوتش هدية مع أي أوردر. اختار نوعه:</p><div class="kpr" role="group" aria-label="نوع الساندوتش">${KPRIZE.map((x,i)=>`<button type="button" data-p="${x}" aria-pressed="${!i}">${x}</button>`).join('')}</div>
+  <a class="btn btn-wa full" id="kWa" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>ابعت لعمو لطفي وخد هديتك</a><p class="ksm">ابعت من واتساب الرقم اللي كتبته: <b dir="ltr">${p}</b></p>`
+  :`<p>${LOSE[Math.random()*LOSE.length|0]}</p><p>جرّب تاني بكرة، أو خلّي صاحبك يخبّط.</p>`}
+  <button type="button" class="btn ${w?'btn-line':'btn-gold'} full" id="kShare" style="margin-top:10px">خلّي صحابك يخبّطوا</button>${rules}`;
+  if(w){const link=x=>$('kWa').href='https://wa.me/201123384636?text='+encodeURIComponent(`${KTEST?'(تجربة) ':''}خبّطت على عمو لطفي وكسبت 🎉\nرقمي: ${p}\nيوم: ${kShow(day)}\nالهدية: ساندوتش ${x}\nوعايزها مع الأوردر ده:`);link(KPRIZE[0]);
+   $('kBody').querySelector('.kpr').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;$('kBody').querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));link(b.dataset.p)};snd('win')}
+  $('kShare').onclick=async()=>{const text='خبّطت على باب عمو لطفي 😂 خبّط إنت 5 مرات على اللوجو، يمكن يفتحلك بساندوتش هدية:';
+   if(navigator.share){try{await navigator.share({text,url:KURL});return}catch(e){if(e.name==='AbortError')return}}
+   open('https://wa.me/?text='+encodeURIComponent(text+'\n'+KURL),'_blank','noopener')};
+ }
+ function knock(){
+  clearTimeout(t);t=setTimeout(()=>{n=0;say.classList.remove('on')},2500);
+  n++;box.classList.remove('hit');void box.offsetWidth;box.classList.add('hit');snd('tick');navigator.vibrate?.(35);
+  for(let i=0;i<4+n*2;i++){const p=document.createElement('i');p.className='spk';const a=Math.random()*6.28,r=90+Math.random()*90;p.style.setProperty('--x',Math.cos(a)*r+'px');p.style.setProperty('--y',Math.sin(a)*r+'px');box.append(p);setTimeout(()=>p.remove(),700)}
+  if(n<5){say.textContent=L[n-1];say.classList.add('on');return}
+  n=0;say.classList.remove('on');ask();
+ }
+ box.addEventListener('click',knock);hint.addEventListener('click',knock);
+})();
 // لعبة مين هيعزم
 AZM($('azm'));
 // ===== search & tabs =====
@@ -916,7 +1007,7 @@ $('instGo').onclick=()=>install($('isteps2'));
 $('instLater').onclick=()=>{closeOv('instOv');sessionStorage.setItem('al_inst','1')};
 $('instOv').addEventListener('click',e=>{if(e.target.closest('[data-close]'))sessionStorage.setItem('al_inst','1')});
 const mobile=isIOS||/android/i.test(UA);
-if(!standalone&&location.hash!=='#stats'&&!sessionStorage.getItem('al_inst')){
+if(!standalone&&location.hash!=='#stats'&&!KTEST&&!sessionStorage.getItem('al_inst')){
  const show=()=>{if(!$('instOv').classList.contains('on')&&!document.querySelector('.ov.on'))openOv('instOv')};
  if(mobile)setTimeout(show,900);else addEventListener('beforeinstallprompt',()=>setTimeout(show,600));
 }
