@@ -414,7 +414,8 @@ footer .cr img{height:40px;border-radius:6px}
 .closing .ttl{font-size:clamp(2.4rem,9vw,5rem);line-height:1.1}
 .closing .ttl em{color:var(--gold)}
 .closing p{color:var(--mute);font-weight:700;margin:12px 0 22px}
-/* live stats */
+/* live stats: مخفية، بتظهر لصاحب المحل بس */
+.live[hidden]{display:none}.hlogo{-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .live{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:10px;margin-top:18px}
 .live>div{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;align-items:flex-start;min-width:92px}
 .live b{font-family:Bebas,Tajawal;font-size:1.7rem;line-height:1;color:var(--gold2);font-weight:400;letter-spacing:.5px}
@@ -848,14 +849,21 @@ const cGet=k=>fetch(`${CNT}/get/${NS}/${k}`).then(r=>r.ok?r.json():{value:0}).th
 const cHit=(k,o)=>fetch(`${CNT}/hit/${NS}/${k}`,o).then(r=>r.ok?r.json():Promise.reject()).then(j=>j.value);
 const fmt=n=>Number(n).toLocaleString('en-US');
 function countUp(el,to){const t0=performance.now(),d=1200;const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-(async()=>{try{
+// الزيارات بتتعد في الخلفية، والأرقام مخفية: 5 دوسات ورا بعض على اللوجو الكبير (أو #stats في آخر اللينك) تظهرها أو تخفيها
+const visited=(async()=>{try{
  const day=cairoDay(),first=!sessionStorage.getItem('al_v');
- let v,vd;
- if(first){[v,vd]=await Promise.all([cHit('visits'),cHit('v-'+day)]);sessionStorage.setItem('al_v','1')}
- else [v,vd]=await Promise.all([cGet('visits'),cGet('v-'+day)]);
- const [o,od]=await Promise.all([cGet('orders'),cGet('o-'+day)]);
- $('live').hidden=false;countUp($('stV'),v);countUp($('stO'),o);countUp($('stVd'),vd);countUp($('stOd'),od);
+ if(first){await Promise.all([cHit('visits'),cHit('v-'+day)]);sessionStorage.setItem('al_v','1')}
 }catch(e){}})();
+async function showStats(){try{
+ await visited;const day=cairoDay();
+ const [v,o,vd,od]=await Promise.all(['visits','orders','v-'+day,'o-'+day].map(cGet));
+ $('live').hidden=false;countUp($('stV'),v);countUp($('stO'),o);countUp($('stVd'),vd);countUp($('stOd'),od);
+ $('live').scrollIntoView({behavior:'smooth',block:'center'});
+}catch(e){toast('الأرقام مش راضية تحمّل، جرّب تاني كمان شوية')}}
+let taps=0,tapT;
+document.querySelector('.hlogo').addEventListener('click',()=>{clearTimeout(tapT);tapT=setTimeout(()=>taps=0,800);if(++taps<5)return;taps=0;if($('live').hidden)showStats();else $('live').hidden=true});
+if(location.hash==='#stats')showStats();
+addEventListener('hashchange',()=>{if(location.hash==='#stats')showStats()});
 function countOrder(){const d=cairoDay();try{cHit('orders',{keepalive:true}).catch(()=>{});cHit('o-'+d,{keepalive:true}).catch(()=>{})}catch(e){}}
 // لعبة مين هيعزم
 AZM($('azm'));
@@ -908,7 +916,7 @@ $('instGo').onclick=()=>install($('isteps2'));
 $('instLater').onclick=()=>{closeOv('instOv');sessionStorage.setItem('al_inst','1')};
 $('instOv').addEventListener('click',e=>{if(e.target.closest('[data-close]'))sessionStorage.setItem('al_inst','1')});
 const mobile=isIOS||/android/i.test(UA);
-if(!standalone&&!sessionStorage.getItem('al_inst')){
+if(!standalone&&location.hash!=='#stats'&&!sessionStorage.getItem('al_inst')){
  const show=()=>{if(!$('instOv').classList.contains('on')&&!document.querySelector('.ov.on'))openOv('instOv')};
  if(mobile)setTimeout(show,900);else addEventListener('beforeinstallprompt',()=>setTimeout(show,600));
 }
